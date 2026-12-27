@@ -64,6 +64,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -79,6 +80,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.focusgate.app.BuildConfig
 import com.focusgate.app.R
@@ -110,6 +113,9 @@ fun SettingsScreen(
     val prefs by viewModel.preferences.collectAsStateWithLifecycle()
     val statusMessage by viewModel.statusMessage.collectAsStateWithLifecycle()
     var notifGranted by remember { mutableStateOf(viewModel.hasNotificationPermission()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        notifGranted = viewModel.hasNotificationPermission()
+    }
     var showClearConfirm by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
@@ -313,10 +319,12 @@ fun SettingsScreen(
                 )
 
                 if (r.periodicEnabled) {
+                    val unitShortFormat = stringResource(R.string.unit_minutes_short, 0)
                     SliderSettingRow(
                         label = stringResource(R.string.settings_periodic_interval),
                         value = r.periodicIntervalMinutes,
-                        valueDisplay = "${r.periodicIntervalMinutes}m",
+                        valueDisplay = stringResource(R.string.unit_minutes_short, r.periodicIntervalMinutes),
+                        formatValue = { mins -> unitShortFormat.replace("0", mins.toString()) },
                         range = 30f..240f,
                         steps = 6,
                         onValueChange = { mins ->
@@ -345,6 +353,7 @@ fun SettingsScreen(
                         label = stringResource(R.string.settings_quiet_start),
                         value = r.quietStartHour,
                         valueDisplay = Formatters.formatHourMinute(r.quietStartHour, 0),
+                        formatValue = { h -> Formatters.formatHourMinute(h, 0) },
                         range = 0f..23f,
                         steps = 22,
                         onValueChange = { hour ->
@@ -355,6 +364,7 @@ fun SettingsScreen(
                         label = stringResource(R.string.settings_quiet_end),
                         value = r.quietEndHour,
                         valueDisplay = Formatters.formatHourMinute(r.quietEndHour, 0),
+                        formatValue = { h -> Formatters.formatHourMinute(h, 0) },
                         range = 0f..23f,
                         steps = 22,
                         onValueChange = { hour ->
@@ -363,10 +373,12 @@ fun SettingsScreen(
                     )
                 }
 
+                val extUnitTemplate = stringResource(R.string.unit_minutes_short, 0)
                 SliderSettingRow(
                     label = stringResource(R.string.settings_default_extension),
                     value = r.defaultExtensionMinutes,
-                    valueDisplay = "${r.defaultExtensionMinutes}m",
+                    valueDisplay = stringResource(R.string.unit_minutes_short, r.defaultExtensionMinutes),
+                    formatValue = { mins -> extUnitTemplate.replace("0", mins.toString()) },
                     range = 5f..60f,
                     steps = 10,
                     onValueChange = { mins ->
@@ -873,8 +885,21 @@ private fun SliderSettingRow(
     valueDisplay: String,
     range: ClosedFloatingPointRange<Float>,
     steps: Int,
-    onValueChange: (Int) -> Unit
+    onValueChange: (Int) -> Unit,
+    formatValue: ((Int) -> String)? = null
 ) {
+    var draftValue by remember(value) {
+        mutableFloatStateOf(value.toFloat().coerceIn(range.start, range.endInclusive))
+    }
+    var isDragging by remember { mutableStateOf(false) }
+
+    val displayed = if (isDragging) {
+        val rounded = draftValue.roundToInt()
+        formatValue?.invoke(rounded) ?: rounded.toString()
+    } else {
+        valueDisplay
+    }
+
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -882,14 +907,24 @@ private fun SliderSettingRow(
         ) {
             Text(text = label, style = MaterialTheme.typography.bodyMedium)
             Text(
-                text = valueDisplay,
+                text = displayed,
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary
             )
         }
         Slider(
-            value = value.toFloat().coerceIn(range.start, range.endInclusive),
-            onValueChange = { onValueChange(it.roundToInt()) },
+            value = draftValue,
+            onValueChange = {
+                isDragging = true
+                draftValue = it
+            },
+            onValueChangeFinished = {
+                isDragging = false
+                val committed = draftValue.roundToInt()
+                if (committed != value) {
+                    onValueChange(committed)
+                }
+            },
             valueRange = range,
             steps = steps
         )

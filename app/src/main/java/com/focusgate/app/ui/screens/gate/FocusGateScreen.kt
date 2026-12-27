@@ -921,7 +921,7 @@ private fun DurationStep(
                 FocusGateViewModel.DURATION_PRESETS.forEach { mins ->
                     val selected = !state.isCustomDuration && state.durationMinutes == mins
                     DurationTile(
-                        label = "${mins}p",
+                        label = stringResource(R.string.unit_minutes_short, mins),
                         selected = selected,
                         onClick = { onSelectPreset(mins) }
                     )

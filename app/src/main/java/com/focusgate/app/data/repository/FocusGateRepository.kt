@@ -68,6 +68,10 @@ class FocusGateRepository @Inject constructor(
     suspend fun toggleStrategicFocus(projectId: String, enabled: Boolean) {
         database.withTransaction {
             if (enabled) {
+                val project = projectDao.getById(projectId) ?: return@withTransaction
+                if (project.status == ProjectStatus.ARCHIVED || project.status == ProjectStatus.PAUSED) {
+                    return@withTransaction
+                }
                 projectDao.setSingleStrategicFocus(projectId)
             } else {
                 projectDao.clearStrategicFocus(projectId)
@@ -326,6 +330,9 @@ class FocusGateRepository @Inject constructor(
         val safeMinutes = addedMinutes.coerceIn(1, 180)
         return database.withTransaction {
             val session = sessionDao.getById(sessionId) ?: return@withTransaction null
+            if (session.status != SessionStatus.RUNNING && session.status != SessionStatus.PAUSED) {
+                return@withTransaction null
+            }
             val effectivePauseMillis = if (session.status == SessionStatus.PAUSED) {
                 timerCalculator.calculateNewPauseTotalOnResume(
                     pausedAtMillis = session.pausedAtMillis,
@@ -335,7 +342,13 @@ class FocusGateRepository @Inject constructor(
             } else {
                 session.accumulatedPauseMillis
             }
-            val newPlannedSeconds = session.plannedDurationSeconds + (safeMinutes * 60L)
+            val newPlannedSeconds = timerCalculator.calculateExtendedPlannedSeconds(
+                startedAtMillis = session.startedAtMillis,
+                currentPlannedDurationSeconds = session.plannedDurationSeconds,
+                effectivePauseMillis = effectivePauseMillis,
+                addedMinutes = safeMinutes,
+                nowMillis = nowMillis
+            )
             val newExpectedEnd = timerCalculator.calculateExpectedEndMillis(
                 startedAtMillis = session.startedAtMillis,
                 plannedDurationSeconds = newPlannedSeconds,

@@ -275,7 +275,7 @@ private fun IdeaEditorDialog(
     var desc by remember { mutableStateOf(initial?.description.orEmpty()) }
     var url by remember { mutableStateOf(initial?.url.orEmpty()) }
     var reason by remember { mutableStateOf(initial?.reasonOfInterest.orEmpty()) }
-    var reviewDays by remember { mutableStateOf("7") }
+    var reviewDays by remember { mutableStateOf(if (initial == null) "7" else "") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -30,6 +30,8 @@
     <string name="action_add">Thêm</string>
     <string name="action_reset_defaults">Khôi phục mặc định</string>
     <string name="action_confirm">Xác nhận</string>
+    <string name="unit_minutes_short">%1$dp</string>
+    <string name="unit_minutes_plus">+%1$dp</string>
 
     <!-- Status Labels -->
     <string name="status_running">Đang tập trung</string>

@@ -46,7 +46,7 @@ data class FocusSessionUiState(
 @HiltViewModel
 class FocusSessionViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val repository: FocusGateRepository,
     private val preferencesRepository: UserPreferencesRepository,
     private val timerCalculator: SessionTimerCalculator,
@@ -56,12 +56,24 @@ class FocusSessionViewModel @Inject constructor(
 ) : ViewModel() {
 
     private var playedExpiryChimeForExpectedEnd: Long = -1L
+    private var observedRunningUnexpiredForExpectedEnd: Long = -1L
+    private var isMutating: Boolean = false
 
     private val sessionId: String = savedStateHandle.get<String>("sessionId").orEmpty()
-    private val openExtendInitially: Boolean = savedStateHandle.get<Boolean>("openExtend") ?: false
 
-    private val _showExtendDialog = MutableStateFlow(openExtendInitially)
+    private val _showExtendDialog = MutableStateFlow(savedStateHandle.get<Boolean>("openExtend") ?: false)
     val showExtendDialog: StateFlow<Boolean> = _showExtendDialog.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            savedStateHandle.getStateFlow("openExtend", false).collect { shouldOpen ->
+                if (shouldOpen) {
+                    _showExtendDialog.value = true
+                    savedStateHandle["openExtend"] = false
+                }
+            }
+        }
+    }
 
     private val ticker = flow {
         while (true) {
@@ -96,7 +108,12 @@ class FocusSessionViewModel @Inject constructor(
                 status = session.status,
                 nowMillis = now
             )
-            if (clock.isExpired && playedExpiryChimeForExpectedEnd != session.expectedEndAtMillis) {
+            if (session.status == SessionStatus.RUNNING && !clock.isExpired) {
+                observedRunningUnexpiredForExpectedEnd = session.expectedEndAtMillis
+            } else if (clock.isExpired &&
+                observedRunningUnexpiredForExpectedEnd == session.expectedEndAtMillis &&
+                playedExpiryChimeForExpectedEnd != session.expectedEndAtMillis
+            ) {
                 playedExpiryChimeForExpectedEnd = session.expectedEndAtMillis
                 soundEngine.playSessionCompleteAlert(prefs.reminderSettings)
             }
@@ -126,75 +143,100 @@ class FocusSessionViewModel @Inject constructor(
     fun togglePauseResume() {
         val session = uiState.value.session ?: return
         val task = uiState.value.task
+        if (isMutating) return
+        isMutating = true
         viewModelScope.launch {
-            if (session.status == SessionStatus.RUNNING) {
-                repository.pauseSession(session.id)
-                alarmScheduler.cancelSessionAlarms()
-                FocusSessionService.stop(appContext)
-            } else if (session.status == SessionStatus.PAUSED) {
-                val resumed = repository.resumeSession(session.id) ?: return@launch
-                val prefs = preferencesRepository.getCurrentPreferences()
-                alarmScheduler.scheduleSessionAlarms(
-                    sessionId = resumed.id,
-                    startedAtMillis = resumed.startedAtMillis,
-                    expectedEndAtMillis = resumed.expectedEndAtMillis,
-                    midSessionEnabled = prefs.reminderSettings.midSessionEnabled
-                )
-                if (task != null) {
-                    FocusSessionService.startOrUpdate(
-                        context = appContext,
+            try {
+                if (session.status == SessionStatus.RUNNING) {
+                    repository.pauseSession(session.id)
+                    alarmScheduler.cancelSessionAlarms()
+                    FocusSessionService.stop(appContext)
+                } else if (session.status == SessionStatus.PAUSED) {
+                    val resumed = repository.resumeSession(session.id) ?: return@launch
+                    val prefs = preferencesRepository.getCurrentPreferences()
+                    alarmScheduler.scheduleSessionAlarms(
                         sessionId = resumed.id,
-                        taskTitle = task.title,
-                        expectedOutcome = task.expectedOutcome,
-                        expectedEndAtMillis = resumed.expectedEndAtMillis
+                        startedAtMillis = resumed.startedAtMillis,
+                        expectedEndAtMillis = resumed.expectedEndAtMillis,
+                        midSessionEnabled = prefs.reminderSettings.midSessionEnabled,
+                        plannedDurationSeconds = resumed.plannedDurationSeconds
                     )
+                    if (task != null) {
+                        FocusSessionService.startOrUpdate(
+                            context = appContext,
+                            sessionId = resumed.id,
+                            taskTitle = task.title,
+                            expectedOutcome = task.expectedOutcome,
+                            expectedEndAtMillis = resumed.expectedEndAtMillis
+                        )
+                    }
                 }
+                FocusGateWidgetUpdater.requestUpdate(appContext)
+            } finally {
+                isMutating = false
             }
-            FocusGateWidgetUpdater.requestUpdate(appContext)
         }
     }
 
     fun extendSession(addedMinutes: Int, reason: ExtensionReason, note: String) {
         val session = uiState.value.session ?: return
         val task = uiState.value.task
+        if (isMutating) return
+        isMutating = true
+        _showExtendDialog.value = false
         viewModelScope.launch {
-            val extended = repository.extendSession(
-                sessionId = session.id,
-                addedMinutes = addedMinutes,
-                reason = reason,
-                note = note
-            ) ?: return@launch
-            val prefs = preferencesRepository.getCurrentPreferences()
-            notificationHelper.cancelSessionAlerts()
-            alarmScheduler.scheduleSessionAlarms(
-                sessionId = extended.id,
-                startedAtMillis = extended.startedAtMillis,
-                expectedEndAtMillis = extended.expectedEndAtMillis,
-                midSessionEnabled = prefs.reminderSettings.midSessionEnabled
-            )
-            if (task != null) {
-                FocusSessionService.startOrUpdate(
-                    context = appContext,
+            try {
+                val extended = repository.extendSession(
+                    sessionId = session.id,
+                    addedMinutes = addedMinutes,
+                    reason = reason,
+                    note = note
+                ) ?: return@launch
+                val prefs = preferencesRepository.getCurrentPreferences()
+                notificationHelper.cancelSessionAlerts()
+                alarmScheduler.scheduleSessionAlarms(
                     sessionId = extended.id,
-                    taskTitle = task.title,
-                    expectedOutcome = task.expectedOutcome,
-                    expectedEndAtMillis = extended.expectedEndAtMillis
+                    startedAtMillis = extended.startedAtMillis,
+                    expectedEndAtMillis = extended.expectedEndAtMillis,
+                    midSessionEnabled = prefs.reminderSettings.midSessionEnabled,
+                    plannedDurationSeconds = extended.plannedDurationSeconds
                 )
+                if (task != null) {
+                    FocusSessionService.startOrUpdate(
+                        context = appContext,
+                        sessionId = extended.id,
+                        taskTitle = task.title,
+                        expectedOutcome = task.expectedOutcome,
+                        expectedEndAtMillis = extended.expectedEndAtMillis
+                    )
+                }
+                FocusGateWidgetUpdater.requestUpdate(appContext)
+            } finally {
+                isMutating = false
             }
-            FocusGateWidgetUpdater.requestUpdate(appContext)
-            _showExtendDialog.value = false
         }
     }
 
     fun finishSession(endedEarly: Boolean, onNavigateToReview: (sessionId: String, endedEarly: Boolean) -> Unit) {
         val session = uiState.value.session ?: return
+        if (isMutating) return
+        isMutating = true
         viewModelScope.launch {
-            repository.finishSessionForReview(sessionId = session.id, endedEarly = endedEarly)
-            alarmScheduler.cancelSessionAlarms()
-            FocusSessionService.stop(appContext)
-            notificationHelper.cancelSessionAlerts()
-            FocusGateWidgetUpdater.requestUpdate(appContext)
-            onNavigateToReview(session.id, endedEarly)
+            try {
+                repository.finishSessionForReview(sessionId = session.id, endedEarly = endedEarly)
+                alarmScheduler.cancelSessionAlarms()
+                FocusSessionService.stop(appContext)
+                notificationHelper.cancelSessionAlerts()
+                FocusGateWidgetUpdater.requestUpdate(appContext)
+                onNavigateToReview(session.id, endedEarly)
+            } finally {
+                isMutating = false
+            }
         }
+    }
+
+    override fun onCleared() {
+        soundEngine.stopPlayback()
+        super.onCleared()
     }
 }

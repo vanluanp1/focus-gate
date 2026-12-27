@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Ensure default language is Vietnamese on first run unless user changed it
+        // Ensure default language is Vietnamese on first run, and reconcile Android 13+ system per-app language
         lifecycleScope.launch {
             val prefs = preferencesRepository.preferencesFlow.first()
             val currentLocales = AppCompatDelegate.getApplicationLocales()
@@ -43,6 +43,13 @@ class MainActivity : AppCompatActivity() {
                 AppCompatDelegate.setApplicationLocales(
                     LocaleListCompat.forLanguageTags(prefs.language.tag)
                 )
+            } else {
+                val activeTag = currentLocales[0]?.language?.lowercase()
+                val matched = com.focusgate.app.domain.model.AppLanguage.entries
+                    .firstOrNull { it.tag == activeTag }
+                if (matched != null && matched != prefs.language) {
+                    preferencesRepository.setLanguage(matched)
+                }
             }
         }
 
@@ -55,7 +62,12 @@ class MainActivity : AppCompatActivity() {
             FocusGateTheme(themeMode = prefs.themeMode) {
                 FocusGateApp(
                     pendingDeepLink = pendingDeepLink,
-                    onDeepLinkConsumed = { pendingDeepLink = null }
+                    onDeepLinkConsumed = {
+                        pendingDeepLink = null
+                        intent?.removeExtra(DeepLinkExtras.EXTRA_DESTINATION)
+                        intent?.removeExtra(DeepLinkExtras.EXTRA_QUICK_FINISH)
+                        intent?.removeExtra(DeepLinkExtras.EXTRA_OPEN_EXTEND_DIALOG)
+                    }
                 )
             }
         }
@@ -73,8 +85,8 @@ class MainActivity : AppCompatActivity() {
             destination = destination,
             sessionId = intent.getStringExtra(DeepLinkExtras.EXTRA_SESSION_ID),
             openExtend = intent.getBooleanExtra(DeepLinkExtras.EXTRA_OPEN_EXTEND_DIALOG, false),
-            endedEarly = intent.getBooleanExtra(DeepLinkExtras.EXTRA_ENDED_EARLY, false)
+            endedEarly = intent.getBooleanExtra(DeepLinkExtras.EXTRA_ENDED_EARLY, false),
+            quickFinish = intent.getBooleanExtra(DeepLinkExtras.EXTRA_QUICK_FINISH, false)
         )
-        intent.removeExtra(DeepLinkExtras.EXTRA_DESTINATION)
     }
 }

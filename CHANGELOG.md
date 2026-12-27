@@ -5,12 +5,20 @@ All notable changes to **Focus Gate** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.7.1] - 2026-12-27
 
-### Changed
-- Prepared clean open-source distribution: removed bundled personal demo seed projects so fresh installations start with a clean workspace.
-- Generalized sample task placeholders and unit test fixtures for public release.
-- Added automated GitHub Actions Android CI workflow, comprehensive public repository documentation, contribution guidelines, security policy, and GitHub issue/PR templates.
+### Fixed
+- **Data Integrity (Critical):** Switched Room `ProjectDao`, `TaskDao`, and `FocusSessionDao` upserts from `@Insert(onConflict = REPLACE)` to `@Upsert` so editing an existing project never triggers SQLite `ON DELETE SET NULL` across linked tasks and income records.
+- **Locale-Aware Income Parsing:** Added `IncomeInputParser` so Vietnamese decimal comma input for USD (e.g., `12,50` or `1.500,50`) parses accurately instead of inflating amounts 100x.
+- **Overtime Session Extensions & Guards:** Fixed `FocusGateRepository.extendSession()` so extending an overtime session always schedules the new end time forward from `now`, and blocked resurrecting already completed or awaiting-review sessions.
+- **Android 12+ Notification Actions & Deep Links:** Switched session-ended *Complete*/*Stop* notification actions to direct Activity `PendingIntent`s (avoiding notification trampoline/BAL blocks), fixed notification *Extend* deep link when `FocusSessionScreen` is already open, and preserved deep links across first-launch locale recreation.
+- **Foreground Service, Alarms & Channels:** Stopped `FocusGateApplication.onCreate()` from wiping custom notification channels on cold start; synchronized channel creation; stopped orphaned `FocusSessionService`/alarms on active-task deletion, JSON import, and clock jumps; updated ongoing notification safely in-place on `TIME_CHANGED`/`TIMEZONE_CHANGED`; awaited Glance widget updates before `goAsync()` finishes.
+- **Active-Time Midpoint & Periodic Reminders:** Fixed `SessionTimerCalculator.calculateMidSessionTimestampMillis()` to compute midpoint from active focus duration regardless of pauses, and added `initialDelay` to WorkManager periodic reminders so enabling them does not fire immediately.
+- **Midnight Rollover & Lifecycle Sync:** Made `TodayViewModel`, `ExerciseViewModel`, and `InsightsViewModel` refresh date/week keys dynamically across midnight; refreshed notification permission status on `ON_RESUME`; prevented expiry chime replay on screen reopen and fixed `FocusSoundEngine` `MediaPlayer` leak/thread-safety.
+- **Backup & UI Reliability:** Wrapped JSON export in a single Room transaction, sanitized invalid weights before wiping tables on import, added in-flight double-tap guards, prevented marking `PAUSED` projects as Strategic Focus, preserved idea review dates on edit, fixed `DailyReviewScreen` confirmed income display, debounced Settings sliders via `onValueChangeFinished`, and localized remaining minute unit suffixes.
+
+### Added
+- **7 new unit regression tests** (`IncomeInputParserTest` + overtime/midpoint tests in `SessionTimerCalculatorTest`), bringing the suite to **36 unit tests**.
 
 ## [1.7.0] - 2026-12-18
 

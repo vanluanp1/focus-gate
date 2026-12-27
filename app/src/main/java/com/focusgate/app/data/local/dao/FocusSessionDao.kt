@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.focusgate.app.data.local.entity.FocusSessionEntity
 import com.focusgate.app.data.local.entity.SessionExtensionEntity
 import kotlinx.coroutines.flow.Flow
@@ -39,10 +40,10 @@ interface FocusSessionDao {
     @Query("SELECT * FROM focus_sessions WHERE taskId = :taskId ORDER BY startedAtMillis DESC")
     fun observeForTask(taskId: String): Flow<List<FocusSessionEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(session: FocusSessionEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertAll(sessions: List<FocusSessionEntity>)
 
     @Update

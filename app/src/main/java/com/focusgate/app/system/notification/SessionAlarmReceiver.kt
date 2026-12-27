@@ -49,10 +49,12 @@ class SessionAlarmReceiver : BroadcastReceiver() {
                     ACTION_QUICK_STOP -> handleQuickFinish(context, intent, endedEarly = true)
                     ACTION_EXERCISE_REMINDER -> handleExerciseReminder()
                     ACTION_EXERCISE_QUICK_DONE -> handleExerciseQuickDone()
-                    Intent.ACTION_BOOT_COMPLETED,
+                    Intent.ACTION_BOOT_COMPLETED -> handleSystemRestore(context, canStartForegroundService = true)
                     Intent.ACTION_TIME_CHANGED,
-                    Intent.ACTION_TIMEZONE_CHANGED -> handleSystemRestore(context)
+                    Intent.ACTION_TIMEZONE_CHANGED -> handleSystemRestore(context, canStartForegroundService = false)
                 }
+            } catch (_: Throwable) {
+                // Prevent background broadcast crashes on transient storage/system failures
             } finally {
                 pendingResult.finish()
             }
@@ -80,8 +82,14 @@ class SessionAlarmReceiver : BroadcastReceiver() {
 
     private suspend fun handleSessionEnded(context: Context, intent: Intent) {
         val sessionId = intent.getStringExtra(DeepLinkExtras.EXTRA_SESSION_ID) ?: return
-        val session = repository.getSessionById(sessionId) ?: return
-        if (session.status != SessionStatus.RUNNING) return
+        val session = repository.getSessionById(sessionId)
+        if (session == null || session.status != SessionStatus.RUNNING) {
+            if (repository.getActiveSession() == null) {
+                FocusSessionService.stop(context)
+                FocusGateWidgetUpdater.updateNow(context)
+            }
+            return
+        }
 
         val prefs = preferencesRepository.getCurrentPreferences()
         val task = repository.getTaskById(session.taskId)
@@ -91,7 +99,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
             taskTitle = task?.title ?: "",
             settings = prefs.reminderSettings
         )
-        FocusGateWidgetUpdater.requestUpdate(context)
+        FocusGateWidgetUpdater.updateNow(context)
     }
 
     private suspend fun handleQuickFinish(
@@ -104,7 +112,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         alarmScheduler.cancelSessionAlarms()
         FocusSessionService.stop(context)
         notificationHelper.cancelSessionAlerts()
-        FocusGateWidgetUpdater.requestUpdate(context)
+        FocusGateWidgetUpdater.updateNow(context)
 
         val launchIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -160,8 +168,12 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         )
     }
 
-    private suspend fun handleSystemRestore(context: Context) {
+    private suspend fun handleSystemRestore(
+        context: Context,
+        canStartForegroundService: Boolean
+    ) {
         val prefs = preferencesRepository.getCurrentPreferences()
+        NotificationChannels.createAll(context, prefs.reminderSettings)
         alarmScheduler.syncPeriodicReminders(prefs.reminderSettings)
         val completedKeys = repository.getAllExerciseLogs().map { it.dateKey }.toSet()
         alarmScheduler.syncExerciseReminder(prefs.exerciseSettings, completedKeys)
@@ -171,6 +183,8 @@ class SessionAlarmReceiver : BroadcastReceiver() {
             val now = System.currentTimeMillis()
             val task = repository.getTaskById(active.taskId)
             if (active.expectedEndAtMillis <= now) {
+                alarmScheduler.cancelSessionAlarms()
+                FocusSessionService.stop(context)
                 notificationHelper.postSessionEndedNotification(
                     sessionId = active.id,
                     taskTitle = task?.title ?: "",
@@ -182,20 +196,30 @@ class SessionAlarmReceiver : BroadcastReceiver() {
                     startedAtMillis = active.startedAtMillis,
                     expectedEndAtMillis = active.expectedEndAtMillis,
                     midSessionEnabled = prefs.reminderSettings.midSessionEnabled,
+                    plannedDurationSeconds = active.plannedDurationSeconds,
                     nowMillis = now
                 )
                 if (task != null) {
-                    FocusSessionService.startOrUpdate(
-                        context = context,
-                        sessionId = active.id,
-                        taskTitle = task.title,
-                        expectedOutcome = task.expectedOutcome,
-                        expectedEndAtMillis = active.expectedEndAtMillis
-                    )
+                    if (canStartForegroundService) {
+                        FocusSessionService.startOrUpdate(
+                            context = context,
+                            sessionId = active.id,
+                            taskTitle = task.title,
+                            expectedOutcome = task.expectedOutcome,
+                            expectedEndAtMillis = active.expectedEndAtMillis
+                        )
+                    } else {
+                        notificationHelper.updateOngoingSessionNotificationInPlace(
+                            sessionId = active.id,
+                            taskTitle = task.title,
+                            expectedOutcome = task.expectedOutcome,
+                            expectedEndAtMillis = active.expectedEndAtMillis
+                        )
+                    }
                 }
             }
         }
-        FocusGateWidgetUpdater.requestUpdate(context)
+        FocusGateWidgetUpdater.updateNow(context)
     }
 
     companion object {

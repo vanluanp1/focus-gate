@@ -110,40 +110,58 @@ class FocusSoundEngine @Inject constructor(
     }
 
     fun stopPlayback() {
+        runOnMain {
+            stopPlaybackOnMain()
+        }
+    }
+
+    private fun runOnMain(block: () -> Unit) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            block()
+        } else {
+            mainHandler.post(block)
+        }
+    }
+
+    private fun stopPlaybackOnMain() {
         stopRingtoneRunnable?.let { mainHandler.removeCallbacks(it) }
         stopRingtoneRunnable = null
-        runCatching {
-            activePlayer?.stop()
-            activePlayer?.release()
-            activePlayer = null
+        val player = activePlayer
+        activePlayer = null
+        if (player != null) {
+            runCatching { player.stop() }
+            runCatching { player.release() }
         }
-        runCatching {
-            activeRingtone?.stop()
-            activeRingtone = null
+        val ringtone = activeRingtone
+        activeRingtone = null
+        if (ringtone != null) {
+            runCatching { ringtone.stop() }
         }
     }
 
     private fun playUriOrRaw(settings: ReminderSettings, isSessionEnd: Boolean) {
         val uri = resolveAlertSoundUri(settings, isSessionEnd) ?: return
-        stopPlayback()
         if (settings.soundProfile == FocusSoundProfile.SYSTEM_RINGTONE) {
-            runCatching {
-                val ringtone = RingtoneManager.getRingtone(context, uri)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    ringtone?.isLooping = false
-                }
-                activeRingtone = ringtone
-                ringtone?.play()
-                val autoStop = Runnable {
-                    runCatching {
-                        if (activeRingtone === ringtone) {
-                            ringtone?.stop()
-                            activeRingtone = null
+            runOnMain {
+                stopPlaybackOnMain()
+                runCatching {
+                    val ringtone = RingtoneManager.getRingtone(context, uri)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        ringtone?.isLooping = false
+                    }
+                    activeRingtone = ringtone
+                    ringtone?.play()
+                    val autoStop = Runnable {
+                        runCatching {
+                            if (activeRingtone === ringtone) {
+                                ringtone?.stop()
+                                activeRingtone = null
+                            }
                         }
                     }
+                    stopRingtoneRunnable = autoStop
+                    mainHandler.postDelayed(autoStop, 4_000L)
                 }
-                stopRingtoneRunnable = autoStop
-                mainHandler.postDelayed(autoStop, 4_000L)
             }
         } else {
             val resId = if (settings.soundProfile == FocusSoundProfile.ATTENTIVE_BELL || !isSessionEnd) {
@@ -156,33 +174,37 @@ class FocusSoundEngine @Inject constructor(
     }
 
     private fun playRawChime(@RawRes resId: Int) {
-        stopPlayback()
-        runCatching {
+        runOnMain {
+            stopPlaybackOnMain()
             val player = MediaPlayer()
-            context.resources.openRawResourceFd(resId)?.use { afd ->
-                player.setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-                )
-                player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            } ?: run {
-                player.release()
-                return
-            }
-            player.setOnCompletionListener { mp ->
-                runCatching { mp.release() }
-                if (activePlayer === mp) activePlayer = null
-            }
-            player.setOnErrorListener { mp, _, _ ->
-                runCatching { mp.release() }
-                if (activePlayer === mp) activePlayer = null
+            val started = runCatching {
+                val afd = context.resources.openRawResourceFd(resId) ?: return@runCatching false
+                afd.use {
+                    player.setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    player.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+                }
+                player.setOnCompletionListener { mp ->
+                    runCatching { mp.release() }
+                    if (activePlayer === mp) activePlayer = null
+                }
+                player.setOnErrorListener { mp, _, _ ->
+                    runCatching { mp.release() }
+                    if (activePlayer === mp) activePlayer = null
+                    true
+                }
+                player.prepare()
+                player.start()
+                activePlayer = player
                 true
+            }.getOrDefault(false)
+            if (!started) {
+                runCatching { player.release() }
             }
-            player.prepare()
-            player.start()
-            activePlayer = player
         }
     }
 

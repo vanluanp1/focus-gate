@@ -352,7 +352,10 @@ class FocusGateViewModel @Inject constructor(
         }
     }
 
+    private var isEvaluating: Boolean = false
+
     fun evaluate(onEvaluated: () -> Unit) {
+        if (isEvaluating) return
         val current = _uiState.value
         if (current.taskTitle.trim().isEmpty()) {
             _uiState.update {
@@ -368,18 +371,23 @@ class FocusGateViewModel @Inject constructor(
         val input = buildDecisionInput(current)
         val result = decisionEngine.evaluate(input = input, weights = currentWeights)
 
+        isEvaluating = true
         viewModelScope.launch {
-            val activeSession = repository.getActiveSession()
-            val explorationOver = checkExplorationOverBudget(result.suggestedCategory)
-            _uiState.update {
-                it.copy(
-                    decision = result,
-                    selectedCategory = result.suggestedCategory,
-                    activeConflictSessionId = activeSession?.id,
-                    showExplorationBudgetWarning = explorationOver
-                )
+            try {
+                val activeSession = repository.getActiveSession()
+                val explorationOver = checkExplorationOverBudget(result.suggestedCategory)
+                _uiState.update {
+                    it.copy(
+                        decision = result,
+                        selectedCategory = result.suggestedCategory,
+                        activeConflictSessionId = activeSession?.id,
+                        showExplorationBudgetWarning = explorationOver
+                    )
+                }
+                onEvaluated()
+            } finally {
+                isEvaluating = false
             }
-            onEvaluated()
         }
     }
 

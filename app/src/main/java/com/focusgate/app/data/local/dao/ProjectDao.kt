@@ -2,10 +2,9 @@ package com.focusgate.app.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.focusgate.app.data.local.entity.ProjectEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -27,10 +26,10 @@ interface ProjectDao {
     @Query("SELECT COUNT(*) FROM projects")
     suspend fun count(): Int
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(project: ProjectEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertAll(projects: List<ProjectEntity>)
 
     @Update

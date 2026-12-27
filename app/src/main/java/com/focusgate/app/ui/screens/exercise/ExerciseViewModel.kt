@@ -11,10 +11,12 @@ import com.focusgate.app.system.notification.NotificationHelper
 import com.focusgate.app.system.notification.SessionAlarmScheduler
 import com.focusgate.app.system.sound.FocusSoundEngine
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -59,19 +61,25 @@ class ExerciseViewModel @Inject constructor(
 
     private val weekOffsetFlow = MutableStateFlow(0)
     private var latestReminderSettings: ReminderSettings = ReminderSettings.DEFAULT
-    private var latestCompletedKeys: Set<String> = emptySet()
+
+    private val minuteTickerFlow = flow {
+        while (true) {
+            emit(System.currentTimeMillis())
+            delay(60_000L)
+        }
+    }
 
     val uiState: StateFlow<ExerciseUiState> = combine(
         repository.observeAllExerciseLogs(),
         preferencesRepository.preferencesFlow,
-        weekOffsetFlow
-    ) { logs, prefs, weekOffset ->
+        weekOffsetFlow,
+        minuteTickerFlow
+    ) { logs, prefs, weekOffset, nowMillis ->
         latestReminderSettings = prefs.reminderSettings
         val zone = ZoneId.systemDefault()
         val today = LocalDate.now(zone)
         val todayKey = calculator.dateKey(today)
         val completedKeys = logs.map { it.dateKey }.toSet()
-        latestCompletedKeys = completedKeys
 
         val currentMonday = calculator.mondayOfWeek(today)
         val viewedMonday = currentMonday.plusWeeks(weekOffset.toLong())
@@ -91,7 +99,7 @@ class ExerciseViewModel @Inject constructor(
         val nextReminder = calculator.computeNextReminderDateTime(
             settings = prefs.exerciseSettings,
             completedDateKeys = completedKeys,
-            nowMillis = System.currentTimeMillis(),
+            nowMillis = nowMillis,
             zoneId = zone
         )
 
@@ -188,9 +196,10 @@ class ExerciseViewModel @Inject constructor(
     private fun updateExerciseSettings(updated: ExerciseSettings) {
         viewModelScope.launch {
             preferencesRepository.updateExerciseSettings(updated)
+            val completedKeys = repository.getAllExerciseLogs().map { it.dateKey }.toSet()
             alarmScheduler.syncExerciseReminder(
                 settings = updated,
-                completedDateKeys = latestCompletedKeys
+                completedDateKeys = completedKeys
             )
         }
     }

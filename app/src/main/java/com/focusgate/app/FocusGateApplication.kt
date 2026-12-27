@@ -38,7 +38,7 @@ class FocusGateApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        NotificationChannels.createAll(this)
+        NotificationChannels.createStaticChannels(this)
         appScope.launch {
             val prefs = preferencesRepository.getCurrentPreferences()
             NotificationChannels.createAll(this@FocusGateApplication, prefs.reminderSettings)

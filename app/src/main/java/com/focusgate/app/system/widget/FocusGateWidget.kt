@@ -248,11 +248,15 @@ class FocusGateWidgetReceiver : GlanceAppWidgetReceiver() {
 }
 
 object FocusGateWidgetUpdater {
+    suspend fun updateNow(context: Context) {
+        runCatching {
+            FocusGateWidget().updateAll(context.applicationContext)
+        }
+    }
+
     fun requestUpdate(context: Context) {
         CoroutineScope(Dispatchers.IO).launch {
-            runCatching {
-                FocusGateWidget().updateAll(context.applicationContext)
-            }
+            updateNow(context)
         }
     }
 }

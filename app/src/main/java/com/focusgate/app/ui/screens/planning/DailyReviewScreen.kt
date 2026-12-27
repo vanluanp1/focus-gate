@@ -110,8 +110,8 @@ fun DailyReviewScreen(
                             icon = Icons.Outlined.Payments,
                             iconTint = SuccessGreen,
                             label = stringResource(R.string.daily_review_confirmed_income),
-                            value = Formatters.formatReceivedIncome(r.income, "—"),
-                            valueColor = if (r.income.vnd.received > 0 || r.income.usd.received > 0) SuccessGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                            value = Formatters.formatConfirmedIncome(r.income, "—"),
+                            valueColor = if (r.income.hasAnyConfirmed) SuccessGreen else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
                         )
                     }

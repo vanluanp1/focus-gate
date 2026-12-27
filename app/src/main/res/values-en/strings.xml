@@ -30,6 +30,8 @@
     <string name="action_add">Add</string>
     <string name="action_reset_defaults">Reset to defaults</string>
     <string name="action_confirm">Confirm</string>
+    <string name="unit_minutes_short">%1$dm</string>
+    <string name="unit_minutes_plus">+%1$dm</string>
 
     <!-- Status Labels -->
     <string name="status_running">Focusing</string>

@@ -92,7 +92,7 @@ object Routes {
     const val GATE_DECISION = "gate_decision"
 
     const val FOCUS_SESSION = "focus_session/{sessionId}?openExtend={openExtend}"
-    const val POST_WORK_REVIEW = "post_work_review/{sessionId}?endedEarly={endedEarly}"
+    const val POST_WORK_REVIEW = "post_work_review/{sessionId}?endedEarly={endedEarly}&quickFinish={quickFinish}"
 
     const val DAILY_PLANNING = "daily_planning"
     const val DAILY_REVIEW = "daily_review"
@@ -109,8 +109,11 @@ object Routes {
     fun focusSession(sessionId: String, openExtend: Boolean = false): String =
         "focus_session/$sessionId?openExtend=$openExtend"
 
-    fun postWorkReview(sessionId: String, endedEarly: Boolean = false): String =
-        "post_work_review/$sessionId?endedEarly=$endedEarly"
+    fun postWorkReview(
+        sessionId: String,
+        endedEarly: Boolean = false,
+        quickFinish: Boolean = false
+    ): String = "post_work_review/$sessionId?endedEarly=$endedEarly&quickFinish=$quickFinish"
 }
 
 data class PendingDeepLink(
@@ -118,6 +121,7 @@ data class PendingDeepLink(
     val sessionId: String? = null,
     val openExtend: Boolean = false,
     val endedEarly: Boolean = false,
+    val quickFinish: Boolean = false,
     val nonce: Long = System.nanoTime()
 )
 
@@ -159,13 +163,22 @@ fun FocusGateApp(
             DeepLinkExtras.DEST_ACTIVE_SESSION -> {
                 val sid = link.sessionId
                 if (!sid.isNullOrBlank()) {
-                    navController.navigate(Routes.focusSession(sid, link.openExtend)) { launchSingleTop = true }
+                    val currentEntry = navController.currentBackStackEntry
+                    val alreadyOnSameSession = currentEntry?.destination?.route == Routes.FOCUS_SESSION &&
+                        currentEntry.arguments?.getString("sessionId") == sid
+                    if (alreadyOnSameSession && link.openExtend) {
+                        currentEntry.savedStateHandle["openExtend"] = true
+                    } else {
+                        navController.navigate(Routes.focusSession(sid, link.openExtend)) { launchSingleTop = true }
+                    }
                 }
             }
             DeepLinkExtras.DEST_POST_WORK_REVIEW -> {
                 val sid = link.sessionId
                 if (!sid.isNullOrBlank()) {
-                    navController.navigate(Routes.postWorkReview(sid, link.endedEarly)) { launchSingleTop = true }
+                    navController.navigate(
+                        Routes.postWorkReview(sid, link.endedEarly, link.quickFinish)
+                    ) { launchSingleTop = true }
                 }
             }
             DeepLinkExtras.DEST_EXERCISE -> {
@@ -314,7 +327,9 @@ fun FocusGateApp(
                     FocusGateScreen(
                         viewModel = gateViewModel,
                         onNavigateBack = { navController.popBackStack() },
-                        onProceedToDecision = { navController.navigate(Routes.GATE_DECISION) }
+                        onProceedToDecision = {
+                            navController.navigate(Routes.GATE_DECISION) { launchSingleTop = true }
+                        }
                     )
                 }
 
@@ -368,6 +383,10 @@ fun FocusGateApp(
                 arguments = listOf(
                     navArgument("sessionId") { type = NavType.StringType },
                     navArgument("endedEarly") {
+                        type = NavType.BoolType
+                        defaultValue = false
+                    },
+                    navArgument("quickFinish") {
                         type = NavType.BoolType
                         defaultValue = false
                     }

@@ -83,6 +83,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.focusgate.app.R
 import com.focusgate.app.ui.components.FlatNoticeBanner
@@ -128,13 +130,16 @@ fun ExerciseScreen(
     val isLiquidGlass = LocalLiquidGlass.current
 
     var notifGranted by remember { mutableStateOf(viewModel.hasNotificationPermission()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        notifGranted = viewModel.hasNotificationPermission()
+    }
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         notifGranted = granted || viewModel.hasNotificationPermission()
     }
 
-    val dateHeader = remember(Locale.getDefault()) {
+    val dateHeader = remember(Locale.getDefault(), state.todayDateKey) {
         Formatters.formatTodayHeader(Locale.getDefault())
     }
     val shortRangeFormatter = remember { DateTimeFormatter.ofPattern("dd/MM") }

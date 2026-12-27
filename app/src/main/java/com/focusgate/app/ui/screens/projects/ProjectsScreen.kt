@@ -246,7 +246,10 @@ fun ProjectsScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                if (!project.isStrategicFocus && project.status != ProjectStatus.ARCHIVED) {
+                                if (!project.isStrategicFocus &&
+                                    project.status != ProjectStatus.ARCHIVED &&
+                                    project.status != ProjectStatus.PAUSED
+                                ) {
                                     TextButton(
                                         onClick = { viewModel.toggleStrategicFocus(project.id, true) },
                                         modifier = Modifier.defaultMinSize(minHeight = 44.dp)

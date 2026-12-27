@@ -132,4 +132,66 @@ class SessionTimerCalculatorTest {
         assertEquals(0L, snap.activeElapsedSeconds)
         assertEquals(1500L, snap.remainingSeconds)
     }
+
+    @Test
+    fun `extending an overtime session moves expected end forward from now`() {
+        val start = 1_000_000L
+        val plannedSeconds = 25 * 60L // 25 min
+        // User is 20 minutes into overtime (45 min elapsed) and extends +15 min
+        val now = start + 45 * 60 * 1000L
+
+        val newPlannedSeconds = calculator.calculateExtendedPlannedSeconds(
+            startedAtMillis = start,
+            currentPlannedDurationSeconds = plannedSeconds,
+            effectivePauseMillis = 0L,
+            addedMinutes = 15,
+            nowMillis = now
+        )
+        val newExpectedEnd = calculator.calculateExpectedEndMillis(
+            startedAtMillis = start,
+            plannedDurationSeconds = newPlannedSeconds,
+            accumulatedPauseMillis = 0L
+        )
+
+        assertEquals(60 * 60L, newPlannedSeconds) // 45m elapsed + 15m added
+        assertEquals(now + 15 * 60 * 1000L, newExpectedEnd)
+        assertTrue(newExpectedEnd > now)
+    }
+
+    @Test
+    fun `extending an unexpired session adds minutes to existing planned duration`() {
+        val start = 1_000_000L
+        val plannedSeconds = 30 * 60L
+        val now = start + 10 * 60 * 1000L // 10m elapsed, 20m remaining
+
+        val newPlannedSeconds = calculator.calculateExtendedPlannedSeconds(
+            startedAtMillis = start,
+            currentPlannedDurationSeconds = plannedSeconds,
+            effectivePauseMillis = 0L,
+            addedMinutes = 15,
+            nowMillis = now
+        )
+
+        assertEquals(45 * 60L, newPlannedSeconds)
+    }
+
+    @Test
+    fun `mid session timestamp uses active focus midpoint regardless of long pause`() {
+        val start = 10_000_000L
+        val plannedSeconds = 30 * 60L // 30m active work -> 15m active midpoint
+        // Paused after 5m for 60m, resumed at +65m -> expectedEnd = start + 90m
+        val pauseMillis = 60 * 60 * 1000L
+        val resumedAt = start + 65 * 60 * 1000L
+        val expectedEnd = calculator.calculateExpectedEndMillis(start, plannedSeconds, pauseMillis)
+
+        val midMillis = calculator.calculateMidSessionTimestampMillis(
+            startedAtMillis = start,
+            expectedEndAtMillis = expectedEnd,
+            nowMillis = resumedAt,
+            plannedDurationSeconds = plannedSeconds
+        )
+
+        // 15m remaining before expectedEnd == 10m after resume (total 15m active time)
+        assertEquals(expectedEnd - 15 * 60 * 1000L, midMillis)
+    }
 }

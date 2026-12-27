@@ -70,25 +70,27 @@ class BackupManager @Inject constructor(
 
     suspend fun exportJson(nowMillis: Long = System.currentTimeMillis()): String {
         val prefs = preferencesRepository.getCurrentPreferences()
-        val payload = FocusGateBackupPayload(
-            schemaVersion = CURRENT_BACKUP_SCHEMA_VERSION,
-            exportedAtMillis = nowMillis,
-            projects = database.projectDao().getAll(),
-            tasks = database.taskDao().getAll(),
-            taskAssessments = database.taskDao().getAllAssessments(),
-            focusSessions = database.focusSessionDao().getAll(),
-            sessionExtensions = database.focusSessionDao().getAllExtensions(),
-            dailyGoals = database.dailyDao().getAllGoals(),
-            dailyReviews = database.dailyDao().getAllReviews(),
-            weeklyReviews = database.weeklyReviewDao().getAll(),
-            incomeRecords = database.incomeDao().getAll(),
-            ideas = database.ideaInboxDao().getAll(),
-            exerciseLogs = database.exerciseLogDao().getAll(),
-            decisionWeights = prefs.decisionWeights,
-            timeBudget = prefs.timeBudget,
-            reminderSettings = prefs.reminderSettings,
-            exerciseSettings = prefs.exerciseSettings
-        )
+        val payload = database.withTransaction {
+            FocusGateBackupPayload(
+                schemaVersion = CURRENT_BACKUP_SCHEMA_VERSION,
+                exportedAtMillis = nowMillis,
+                projects = database.projectDao().getAll(),
+                tasks = database.taskDao().getAll(),
+                taskAssessments = database.taskDao().getAllAssessments(),
+                focusSessions = database.focusSessionDao().getAll(),
+                sessionExtensions = database.focusSessionDao().getAllExtensions(),
+                dailyGoals = database.dailyDao().getAllGoals(),
+                dailyReviews = database.dailyDao().getAllReviews(),
+                weeklyReviews = database.weeklyReviewDao().getAll(),
+                incomeRecords = database.incomeDao().getAll(),
+                ideas = database.ideaInboxDao().getAll(),
+                exerciseLogs = database.exerciseLogDao().getAll(),
+                decisionWeights = prefs.decisionWeights,
+                timeBudget = prefs.timeBudget,
+                reminderSettings = prefs.reminderSettings,
+                exerciseSettings = prefs.exerciseSettings
+            )
+        }
         return json.encodeToString(payload)
     }
 
@@ -96,6 +98,11 @@ class BackupManager @Inject constructor(
 
     suspend fun importJson(rawJson: String): BackupRestoreSummary {
         val payload = parseBackupJson(rawJson)
+        val safeWeights = if (payload.decisionWeights.isValid()) {
+            payload.decisionWeights
+        } else {
+            DecisionWeights.DEFAULT
+        }
 
         database.withTransaction {
             // Clear existing tables in child-to-parent order to satisfy foreign keys
@@ -126,7 +133,7 @@ class BackupManager @Inject constructor(
         }
 
         preferencesRepository.restoreFromBackup(
-            weights = payload.decisionWeights,
+            weights = safeWeights,
             timeBudget = payload.timeBudget,
             reminders = payload.reminderSettings,
             exercise = payload.exerciseSettings

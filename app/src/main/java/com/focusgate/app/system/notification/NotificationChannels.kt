@@ -33,6 +33,22 @@ object NotificationChannels {
         return "$PREFIX_PERIODIC$hash"
     }
 
+    @Synchronized
+    fun createStaticChannels(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        val ongoing = NotificationChannel(
+            CHANNEL_ONGOING_SESSION,
+            context.getString(R.string.notif_channel_ongoing_name),
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = context.getString(R.string.notif_channel_ongoing_desc)
+            setShowBadge(false)
+        }
+        manager.createNotificationChannel(ongoing)
+    }
+
+    @Synchronized
     fun createAll(
         context: Context,
         settings: ReminderSettings = ReminderSettings.DEFAULT

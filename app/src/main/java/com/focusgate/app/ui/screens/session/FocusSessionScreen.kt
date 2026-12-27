@@ -468,9 +468,11 @@ private fun ExtendSessionDialog(
     onConfirm: (minutes: Int, reason: ExtensionReason, note: String) -> Unit
 ) {
     val presets = listOf(10, 15, 25, 30, 45)
-    var selectedMinutes by remember { mutableIntStateOf(defaultMinutes) }
-    var customInput by remember { mutableStateOf("") }
-    var isCustom by remember { mutableStateOf(defaultMinutes !in presets) }
+    var selectedMinutes by remember(defaultMinutes) { mutableIntStateOf(defaultMinutes) }
+    var customInput by remember(defaultMinutes) {
+        mutableStateOf(if (defaultMinutes !in presets) defaultMinutes.toString() else "")
+    }
+    var isCustom by remember(defaultMinutes) { mutableStateOf(defaultMinutes !in presets) }
     var selectedReason by remember { mutableStateOf(ExtensionReason.OUTCOME_NOT_MET) }
     var note by remember { mutableStateOf("") }
 
@@ -498,7 +500,7 @@ private fun ExtendSessionDialog(
                 ) {
                     presets.forEach { mins ->
                         SelectableOptionChip(
-                            label = "+${mins}p",
+                            label = stringResource(R.string.unit_minutes_plus, mins),
                             selected = !isCustom && selectedMinutes == mins,
                             onClick = {
                                 isCustom = false

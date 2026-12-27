@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.focusgate.app.data.local.entity.TaskAssessmentEntity
 import com.focusgate.app.data.local.entity.TaskEntity
 import com.focusgate.app.domain.model.TaskStatus
@@ -31,10 +32,10 @@ interface TaskDao {
     @Query("SELECT * FROM tasks ORDER BY createdAtMillis DESC")
     suspend fun getAll(): List<TaskEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(task: TaskEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertAll(tasks: List<TaskEntity>)
 
     @Update

@@ -77,17 +77,43 @@ class SessionTimerCalculator @Inject constructor() {
         return accumulatedPauseMillis.coerceAtLeast(0L) + delta
     }
 
+    /**
+     * Computes the new planned duration (in seconds) when extending an active session.
+     * If the session is already in overtime, extends [addedMinutes] forward from [nowMillis]
+     * so the new expected end timestamp is always in the future.
+     */
+    fun calculateExtendedPlannedSeconds(
+        startedAtMillis: Long,
+        currentPlannedDurationSeconds: Long,
+        effectivePauseMillis: Long,
+        addedMinutes: Int,
+        nowMillis: Long
+    ): Long {
+        val safePlanned = currentPlannedDurationSeconds.coerceAtLeast(0L)
+        val addedSeconds = addedMinutes.coerceAtLeast(1) * 60L
+        val activeElapsedSeconds = ((nowMillis - startedAtMillis) - effectivePauseMillis.coerceAtLeast(0L))
+            .coerceAtLeast(0L) / 1000L
+        val baselineSeconds = maxOf(safePlanned, activeElapsedSeconds)
+        return baselineSeconds + addedSeconds
+    }
+
+    /**
+     * Computes the timestamp when 50% of active focus time will have elapsed,
+     * independent of how long the session was paused.
+     */
     fun calculateMidSessionTimestampMillis(
         startedAtMillis: Long,
         expectedEndAtMillis: Long,
-        nowMillis: Long
+        nowMillis: Long,
+        plannedDurationSeconds: Long = ((expectedEndAtMillis - startedAtMillis).coerceAtLeast(0L) / 1000L)
     ): Long? {
         val totalRemaining = expectedEndAtMillis - nowMillis
         if (totalRemaining < 10 * 60 * 1000L) {
             // Avoid nagging on very short sessions (< 10 min left)
             return null
         }
-        val midpoint = startedAtMillis + (expectedEndAtMillis - startedAtMillis) / 2L
+        val activeDurationMillis = plannedDurationSeconds.coerceAtLeast(0L) * 1000L
+        val midpoint = expectedEndAtMillis - (activeDurationMillis / 2L)
         return if (midpoint > nowMillis + 60_000L) midpoint else null
     }
 

@@ -10,6 +10,7 @@ import com.focusgate.app.data.repository.FocusGateRepository
 import com.focusgate.app.data.repository.StartSessionOutcome
 import com.focusgate.app.domain.model.TaskStatus
 import com.focusgate.app.system.notification.FocusSessionService
+import com.focusgate.app.system.notification.NotificationHelper
 import com.focusgate.app.system.notification.SessionAlarmScheduler
 import com.focusgate.app.system.widget.FocusGateWidgetUpdater
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -42,10 +43,12 @@ class ActivityViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
     private val repository: FocusGateRepository,
     private val preferencesRepository: UserPreferencesRepository,
-    private val alarmScheduler: SessionAlarmScheduler
+    private val alarmScheduler: SessionAlarmScheduler,
+    private val notificationHelper: NotificationHelper
 ) : ViewModel() {
 
     private val _filter = MutableStateFlow(ActivityFilter.ALL)
+    private var isStartingSession: Boolean = false
 
     val uiState: StateFlow<ActivityUiState> = combine(
         _filter,
@@ -81,30 +84,37 @@ class ActivityViewModel @Inject constructor(
         onStarted: (sessionId: String) -> Unit,
         onConflictActiveSession: (activeSessionId: String) -> Unit
     ) {
+        if (isStartingSession) return
+        isStartingSession = true
         viewModelScope.launch {
-            when (val outcome = repository.startSessionForExistingTask(taskId)) {
-                is StartSessionOutcome.Started -> {
-                    val prefs = preferencesRepository.getCurrentPreferences()
-                    alarmScheduler.scheduleSessionAlarms(
-                        sessionId = outcome.session.id,
-                        startedAtMillis = outcome.session.startedAtMillis,
-                        expectedEndAtMillis = outcome.session.expectedEndAtMillis,
-                        midSessionEnabled = prefs.reminderSettings.midSessionEnabled
-                    )
-                    FocusSessionService.startOrUpdate(
-                        context = appContext,
-                        sessionId = outcome.session.id,
-                        taskTitle = outcome.task.title,
-                        expectedOutcome = outcome.task.expectedOutcome,
-                        expectedEndAtMillis = outcome.session.expectedEndAtMillis
-                    )
-                    FocusGateWidgetUpdater.requestUpdate(appContext)
-                    onStarted(outcome.session.id)
+            try {
+                when (val outcome = repository.startSessionForExistingTask(taskId)) {
+                    is StartSessionOutcome.Started -> {
+                        val prefs = preferencesRepository.getCurrentPreferences()
+                        alarmScheduler.scheduleSessionAlarms(
+                            sessionId = outcome.session.id,
+                            startedAtMillis = outcome.session.startedAtMillis,
+                            expectedEndAtMillis = outcome.session.expectedEndAtMillis,
+                            midSessionEnabled = prefs.reminderSettings.midSessionEnabled,
+                            plannedDurationSeconds = outcome.session.plannedDurationSeconds
+                        )
+                        FocusSessionService.startOrUpdate(
+                            context = appContext,
+                            sessionId = outcome.session.id,
+                            taskTitle = outcome.task.title,
+                            expectedOutcome = outcome.task.expectedOutcome,
+                            expectedEndAtMillis = outcome.session.expectedEndAtMillis
+                        )
+                        FocusGateWidgetUpdater.requestUpdate(appContext)
+                        onStarted(outcome.session.id)
+                    }
+                    is StartSessionOutcome.BlockedByActiveSession -> {
+                        onConflictActiveSession(outcome.activeSession.id)
+                    }
+                    null -> Unit
                 }
-                is StartSessionOutcome.BlockedByActiveSession -> {
-                    onConflictActiveSession(outcome.activeSession.id)
-                }
-                null -> Unit
+            } finally {
+                isStartingSession = false
             }
         }
     }
@@ -117,7 +127,14 @@ class ActivityViewModel @Inject constructor(
 
     fun deleteTask(taskId: String) {
         viewModelScope.launch {
+            val active = repository.getActiveSession()
+            if (active?.taskId == taskId) {
+                alarmScheduler.cancelSessionAlarms()
+                FocusSessionService.stop(appContext)
+                notificationHelper.cancelSessionAlerts()
+            }
             repository.deleteTask(taskId)
+            FocusGateWidgetUpdater.requestUpdate(appContext)
         }
     }
 }

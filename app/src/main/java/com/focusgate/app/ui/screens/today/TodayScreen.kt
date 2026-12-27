@@ -105,7 +105,7 @@ fun TodayScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val isLiquidGlass = LocalLiquidGlass.current
 
-    val dateHeader = remember(Locale.getDefault()) {
+    val dateHeader = remember(Locale.getDefault(), state.dateKey) {
         Formatters.formatTodayHeader(Locale.getDefault())
     }
 

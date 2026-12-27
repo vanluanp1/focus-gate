@@ -33,6 +33,7 @@ class SessionAlarmScheduler @Inject constructor(
         startedAtMillis: Long,
         expectedEndAtMillis: Long,
         midSessionEnabled: Boolean,
+        plannedDurationSeconds: Long? = null,
         nowMillis: Long = System.currentTimeMillis()
     ) {
         cancelSessionAlarms()
@@ -48,7 +49,9 @@ class SessionAlarmScheduler @Inject constructor(
             val midMillis = timerCalculator.calculateMidSessionTimestampMillis(
                 startedAtMillis = startedAtMillis,
                 expectedEndAtMillis = expectedEndAtMillis,
-                nowMillis = nowMillis
+                nowMillis = nowMillis,
+                plannedDurationSeconds = plannedDurationSeconds
+                    ?: ((expectedEndAtMillis - startedAtMillis).coerceAtLeast(0L) / 1000L)
             )
             if (midMillis != null) {
                 scheduleExactOrFallback(
@@ -76,7 +79,9 @@ class SessionAlarmScheduler @Inject constructor(
         val request = PeriodicWorkRequestBuilder<PeriodicReminderWorker>(
             intervalMinutes,
             TimeUnit.MINUTES
-        ).build()
+        )
+            .setInitialDelay(intervalMinutes, TimeUnit.MINUTES)
+            .build()
 
         workManager.enqueueUniquePeriodicWork(
             PERIODIC_WORK_NAME,

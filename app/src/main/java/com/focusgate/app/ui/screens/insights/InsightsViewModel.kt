@@ -28,12 +28,17 @@ import com.focusgate.app.domain.model.WeeklySummary
 import com.focusgate.app.domain.model.WorkCategory
 import com.focusgate.app.ui.components.Formatters
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -90,14 +95,27 @@ class InsightsViewModel @Inject constructor(
             return monday to monday.plusDays(6)
         }
 
+    private val todayKeyTicker = flow {
+        while (true) {
+            emit(Formatters.todayDateKey())
+            delay(60_000L)
+        }
+    }.distinctUntilChanged()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val weekGoalsFlow = todayKeyTicker.flatMapLatest {
+        val (monday, sunday) = weekDateBounds
+        repository.observeDailyGoalsInRange(
+            monday.format(DateTimeFormatter.ISO_LOCAL_DATE),
+            sunday.format(DateTimeFormatter.ISO_LOCAL_DATE)
+        )
+    }
+
     val uiState: StateFlow<InsightsUiState> = combine(
         _selectedRange,
         dataFlow,
         preferencesRepository.preferencesFlow,
-        repository.observeDailyGoalsInRange(
-            weekDateBounds.first.format(DateTimeFormatter.ISO_LOCAL_DATE),
-            weekDateBounds.second.format(DateTimeFormatter.ISO_LOCAL_DATE)
-        )
+        weekGoalsFlow
     ) { range, raw, prefs, weekGoals ->
         buildInsightsState(range, raw, prefs, weekGoals)
     }.stateIn(
@@ -131,11 +149,12 @@ class InsightsViewModel @Inject constructor(
         val form = _weeklyForm.value
         if (form.isSaving) return
         val (monday, sunday) = weekDateBounds
+        val currentWeekKey = Formatters.currentWeekKey()
         viewModelScope.launch {
-            _weeklyForm.update { it.copy(isSaving = true) }
+            _weeklyForm.update { it.copy(weekKey = currentWeekKey, isSaving = true) }
             repository.saveWeeklyReview(
                 WeeklyReviewEntity(
-                    weekKey = form.weekKey,
+                    weekKey = currentWeekKey,
                     startDateKey = monday.format(DateTimeFormatter.ISO_LOCAL_DATE),
                     endDateKey = sunday.format(DateTimeFormatter.ISO_LOCAL_DATE),
                     nextWeekFocus = form.nextWeekFocus.trim(),

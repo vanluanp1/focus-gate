@@ -11,8 +11,8 @@ An offline-first, native Android decision filter and deep-work execution system 
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Min SDK](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-Local--First%20%7C%20MVVM-0EA5E9)](#architecture)
-[![Unit Tests](https://img.shields.io/badge/Unit%20Tests-29%20Cases-16A34A)](#testing--verification)
-[![Version](https://img.shields.io/badge/Release-v1.7.0-2563EB)](CHANGELOG.md)
+[![Unit Tests](https://img.shields.io/badge/Unit%20Tests-36%20Cases-16A34A)](#testing--verification)
+[![Version](https://img.shields.io/badge/Release-v1.7.1-2563EB)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
 
 </div>
@@ -165,7 +165,7 @@ focus-gate/
 │       │       ├── raw/            # 4 harmonic 44.1kHz PCM audio chimes (.wav)
 │       │       ├── values/         # Vietnamese string resources (default)
 │       │       └── values-en/      # English string resources
-│       └── test/                   # 7 JUnit test suites (29 unit tests)
+│       └── test/                   # 8 JUnit test suites (36 unit tests)
 ├── gradle/libs.versions.toml       # Centralized Gradle version catalog
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -225,9 +225,10 @@ All business-critical calculations are covered by fast, deterministic JVM unit t
 
 | Test Suite | Coverage Area | Tests |
 | :--- | :--- | :---: |
+| `SessionTimerCalculatorTest` | Timestamp countdown, pause/resume accumulation, overtime extension, active midpoint | 8 |
 | `DecisionEngineTest` | Weighted scoring, tier classification, personal recovery bypass, vague outcome detection | 6 |
 | `ExerciseScheduleCalculatorTest` | Mon–Sun weekly windows, completion counts, skip-completed smart reminder scheduling | 6 |
-| `SessionTimerCalculatorTest` | Timestamp countdown, pause/resume accumulation, overtime calculation, mid-session trigger | 5 |
+| `IncomeInputParserTest` | Locale-aware VND & USD parsing (Vietnamese comma & US dot/comma formats), malformed input rejection | 4 |
 | `BackupSerializationTest` | Full JSON backup round-trip, schema version validation, UTF-8 BOM & RFC CSV escaping | 4 |
 | `AnalyticsCalculatorTest` | Real vs. projected income separation, personal recovery exclusion, revenue/hour, empty states | 3 |
 | `QuietHoursLogicTest` | Overnight & daytime quiet-hours evaluation for non-intrusive reminders | 3 |

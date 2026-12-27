@@ -13,6 +13,7 @@ import com.focusgate.app.data.repository.FocusGateRepository
 import com.focusgate.app.domain.model.AppLanguage
 import com.focusgate.app.domain.model.DecisionWeights
 import com.focusgate.app.domain.model.ReminderSettings
+import com.focusgate.app.domain.model.SessionStatus
 import com.focusgate.app.domain.model.ThemeMode
 import com.focusgate.app.domain.model.TimeBudgetConfig
 import com.focusgate.app.domain.model.UserPreferencesModel
@@ -74,9 +75,34 @@ class SettingsViewModel @Inject constructor(
 
     fun updateReminderSettings(settings: ReminderSettings) {
         viewModelScope.launch {
+            val previous = preferencesRepository.getCurrentPreferences().reminderSettings
             preferencesRepository.updateReminderSettings(settings)
-            NotificationChannels.createAll(appContext, settings)
-            alarmScheduler.syncPeriodicReminders(settings)
+
+            val channelChanged = previous.soundProfile != settings.soundProfile ||
+                previous.customRingtoneUri != settings.customRingtoneUri ||
+                previous.hapticFeedbackEnabled != settings.hapticFeedbackEnabled
+            if (channelChanged) {
+                NotificationChannels.createAll(appContext, settings)
+            }
+
+            val periodicChanged = previous.periodicEnabled != settings.periodicEnabled ||
+                previous.periodicIntervalMinutes != settings.periodicIntervalMinutes
+            if (periodicChanged) {
+                alarmScheduler.syncPeriodicReminders(settings)
+            }
+
+            if (previous.midSessionEnabled != settings.midSessionEnabled) {
+                val active = repository.getActiveSession()
+                if (active != null && active.status == SessionStatus.RUNNING) {
+                    alarmScheduler.scheduleSessionAlarms(
+                        sessionId = active.id,
+                        startedAtMillis = active.startedAtMillis,
+                        expectedEndAtMillis = active.expectedEndAtMillis,
+                        midSessionEnabled = settings.midSessionEnabled,
+                        plannedDurationSeconds = active.plannedDurationSeconds
+                    )
+                }
+            }
         }
     }
 
@@ -148,10 +174,41 @@ class SettingsViewModel @Inject constructor(
                 }
                 backupManager.importJson(raw)
             }.onSuccess { summary ->
+                alarmScheduler.cancelSessionAlarms()
+                FocusSessionService.stop(appContext)
+                notificationHelper.cancelSessionAlerts()
+
                 val updatedPrefs = preferencesRepository.getCurrentPreferences()
+                NotificationChannels.createAll(appContext, updatedPrefs.reminderSettings)
                 val exerciseKeys = repository.getAllExerciseLogs().map { it.dateKey }.toSet()
                 alarmScheduler.syncPeriodicReminders(updatedPrefs.reminderSettings)
                 alarmScheduler.syncExerciseReminder(updatedPrefs.exerciseSettings, exerciseKeys)
+
+                val restoredActive = repository.getActiveSession()
+                if (restoredActive != null && restoredActive.status == SessionStatus.RUNNING) {
+                    val now = System.currentTimeMillis()
+                    if (restoredActive.expectedEndAtMillis > now) {
+                        alarmScheduler.scheduleSessionAlarms(
+                            sessionId = restoredActive.id,
+                            startedAtMillis = restoredActive.startedAtMillis,
+                            expectedEndAtMillis = restoredActive.expectedEndAtMillis,
+                            midSessionEnabled = updatedPrefs.reminderSettings.midSessionEnabled,
+                            plannedDurationSeconds = restoredActive.plannedDurationSeconds,
+                            nowMillis = now
+                        )
+                        val task = repository.getTaskById(restoredActive.taskId)
+                        if (task != null) {
+                            FocusSessionService.startOrUpdate(
+                                context = appContext,
+                                sessionId = restoredActive.id,
+                                taskTitle = task.title,
+                                expectedOutcome = task.expectedOutcome,
+                                expectedEndAtMillis = restoredActive.expectedEndAtMillis
+                            )
+                        }
+                    }
+                }
+
                 FocusGateWidgetUpdater.requestUpdate(appContext)
                 _statusMessage.value = appContext.getString(
                     R.string.settings_import_success,

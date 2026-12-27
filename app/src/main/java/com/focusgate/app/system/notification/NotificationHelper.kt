@@ -26,6 +26,7 @@ object DeepLinkExtras {
     const val EXTRA_SESSION_ID = "focusgate_session_id"
     const val EXTRA_OPEN_EXTEND_DIALOG = "focusgate_open_extend_dialog"
     const val EXTRA_ENDED_EARLY = "focusgate_ended_early"
+    const val EXTRA_QUICK_FINISH = "focusgate_quick_finish"
 
     const val DEST_FOCUS_GATE = "focus_gate"
     const val DEST_IDEA_INBOX = "idea_inbox"
@@ -179,11 +180,14 @@ class NotificationHelper @Inject constructor(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val completeIntent = Intent(context, SessionAlarmReceiver::class.java).apply {
-            action = SessionAlarmReceiver.ACTION_QUICK_COMPLETE
+        val completeIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(DeepLinkExtras.EXTRA_DESTINATION, DeepLinkExtras.DEST_POST_WORK_REVIEW)
             putExtra(DeepLinkExtras.EXTRA_SESSION_ID, sessionId)
+            putExtra(DeepLinkExtras.EXTRA_ENDED_EARLY, false)
+            putExtra(DeepLinkExtras.EXTRA_QUICK_FINISH, true)
         }
-        val completePending = PendingIntent.getBroadcast(
+        val completePending = PendingIntent.getActivity(
             context,
             2004,
             completeIntent,
@@ -203,11 +207,14 @@ class NotificationHelper @Inject constructor(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val stopIntent = Intent(context, SessionAlarmReceiver::class.java).apply {
-            action = SessionAlarmReceiver.ACTION_QUICK_STOP
+        val stopIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(DeepLinkExtras.EXTRA_DESTINATION, DeepLinkExtras.DEST_POST_WORK_REVIEW)
             putExtra(DeepLinkExtras.EXTRA_SESSION_ID, sessionId)
+            putExtra(DeepLinkExtras.EXTRA_ENDED_EARLY, true)
+            putExtra(DeepLinkExtras.EXTRA_QUICK_FINISH, true)
         }
-        val stopPending = PendingIntent.getBroadcast(
+        val stopPending = PendingIntent.getActivity(
             context,
             2006,
             stopIntent,
@@ -314,6 +321,26 @@ class NotificationHelper @Inject constructor(
         runCatching {
             NotificationManagerCompat.from(context)
                 .notify(NotificationChannels.NOTIFICATION_ID_EXERCISE, notification)
+        }
+    }
+
+    fun updateOngoingSessionNotificationInPlace(
+        sessionId: String,
+        taskTitle: String,
+        expectedOutcome: String,
+        expectedEndAtMillis: Long
+    ) {
+        if (!hasNotificationPermission()) return
+        NotificationChannels.createStaticChannels(context)
+        val notification = buildOngoingSessionNotification(
+            sessionId = sessionId,
+            taskTitle = taskTitle,
+            expectedOutcome = expectedOutcome,
+            expectedEndAtMillis = expectedEndAtMillis
+        )
+        runCatching {
+            NotificationManagerCompat.from(context)
+                .notify(NotificationChannels.NOTIFICATION_ID_ONGOING, notification)
         }
     }
 

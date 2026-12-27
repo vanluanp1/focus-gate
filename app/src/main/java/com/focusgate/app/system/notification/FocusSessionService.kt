@@ -31,7 +31,11 @@ class FocusSessionService : Service() {
                 return START_NOT_STICKY
             }
             ACTION_START_OR_UPDATE -> {
-                val sessionId = intent.getStringExtra(EXTRA_SESSION_ID) ?: return START_NOT_STICKY
+                val sessionId = intent.getStringExtra(EXTRA_SESSION_ID)
+                if (sessionId.isNullOrBlank()) {
+                    stopSelf()
+                    return START_NOT_STICKY
+                }
                 val taskTitle = intent.getStringExtra(EXTRA_TASK_TITLE) ?: ""
                 val expectedOutcome = intent.getStringExtra(EXTRA_EXPECTED_OUTCOME) ?: ""
                 val expectedEndAtMillis = intent.getLongExtra(EXTRA_EXPECTED_END_MILLIS, 0L)
@@ -57,6 +61,9 @@ class FocusSessionService : Service() {
                 }.onFailure {
                     stopSelf()
                 }
+            }
+            else -> {
+                stopSelf()
             }
         }
         return START_NOT_STICKY

@@ -25,11 +25,15 @@ import com.focusgate.app.system.widget.FocusGateWidgetUpdater
 import com.focusgate.app.ui.components.Formatters
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -72,10 +76,17 @@ class TodayViewModel @Inject constructor(
         }
     }
 
-    private val todayKey = Formatters.todayDateKey()
+    private val todayKeyFlow = tickerFlow
+        .map { Formatters.todayDateKey() }
+        .distinctUntilChanged()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val dailyGoalFlow = todayKeyFlow.flatMapLatest { key ->
+        repository.observeDailyGoal(key)
+    }
 
     private val baseDataFlow = combine(
-        repository.observeDailyGoal(todayKey),
+        dailyGoalFlow,
         repository.observeActiveSession(),
         repository.observeAwaitingReviewSession(),
         repository.observeAllTasks(),
@@ -208,7 +219,7 @@ class TodayViewModel @Inject constructor(
 
     fun toggleOutcomeDone(index: Int) {
         viewModelScope.launch {
-            repository.toggleDailyOutcomeDone(todayKey, index)
+            repository.toggleDailyOutcomeDone(Formatters.todayDateKey(), index)
             FocusGateWidgetUpdater.requestUpdate(appContext)
         }
     }

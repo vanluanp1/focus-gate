@@ -326,7 +326,7 @@ fun DecisionScreen(
                         SubtleDivider()
                         KeyValueRow(
                             label = stringResource(R.string.decision_committed_time_label),
-                            value = "${state.durationMinutes}m",
+                            value = stringResource(R.string.unit_minutes_short, state.durationMinutes),
                             leadingIcon = Icons.Outlined.Schedule,
                             iconTint = MaterialTheme.colorScheme.primary
                         )
