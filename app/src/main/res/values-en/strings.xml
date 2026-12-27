@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity -->
+    <string name="app_name">Focus Gate</string>
+    <string name="app_tagline">Before you do more, decide what matters.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_exercise">Exercise</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_complete">Complete</string>
+    <string name="action_extend">Extend</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_start_now">Start Now</string>
+    <string name="action_defer_someday">Someday</string>
+    <string name="action_delegate">Delegate to AI / Others</string>
+    <string name="action_eliminate">Eliminate</string>
+    <string name="action_add">Add</string>
+    <string name="action_reset_defaults">Reset to defaults</string>
+    <string name="action_confirm">Confirm</string>
+
+    <!-- Status Labels -->
+    <string name="status_running">Focusing</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_awaiting_review">Awaiting review</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_ended_early">Ended early</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_someday">Someday</string>
+    <string name="status_delegated">Delegated</string>
+    <string name="status_eliminated">Eliminated</string>
+
+    <!-- Today / Home Screen -->
+    <string name="today_focus_goal_label">Today\'s core focus</string>
+    <string name="today_no_goal_prompt">No core focus set for today yet.</string>
+    <string name="today_plan_day">Plan today</string>
+    <string name="today_edit_plan">Edit plan</string>
+    <string name="today_daily_review">Daily review</string>
+    <string name="today_switch_theme">Quick switch theme</string>
+    <string name="today_key_outcomes_title">Key outcomes (max 3)</string>
+    <string name="today_cta_heading">What are you about to do?</string>
+    <string name="today_cta_subtitle">Pause for 20 seconds to decide what truly matters.</string>
+    <string name="today_quick_input_placeholder_1">Deliver core client milestone</string>
+    <string name="today_quick_input_placeholder_2">Publish product launch update</string>
+    <string name="today_quick_input_placeholder_3">Evaluate a new automation tool</string>
+    <string name="today_quick_input_placeholder_4">Improve landing page onboarding flow</string>
+    <string name="today_quick_input_placeholder_5">Research an experimental side idea</string>
+    <string name="today_start_gate_button">Evaluate via Focus Gate</string>
+    <string name="today_active_session_banner">Active focus session</string>
+    <string name="today_resume_session">Open current session</string>
+    <string name="today_pending_review_banner">Session finished — awaiting review</string>
+    <string name="today_open_review">Review now</string>
+    <string name="today_metric_focus_time">Focused today</string>
+    <string name="today_metric_income">Recorded income</string>
+    <string name="today_metric_no_income">None recorded</string>
+    <string name="today_recent_tasks">Recent tasks</string>
+    <string name="today_quick_access_projects">Projects</string>
+    <string name="today_quick_access_ideas">Idea Inbox</string>
+    <string name="today_exploration_over_budget">You\'ve used your planned exploration time today. Consider returning to your core focus.</string>
+
+    <!-- Focus Gate Questionnaire -->
+    <string name="gate_title">Focus Gate</string>
+    <string name="gate_subtitle">A quick 15–30 second filter before you commit your time.</string>
+    <string name="gate_task_title_label">Task title</string>
+    <string name="gate_task_title_hint">Enter a concrete task…</string>
+    <string name="gate_project_label">Project</string>
+    <string name="gate_no_project">No specific project</string>
+    <string name="gate_personal_toggle_title">Health, rest, family, or personal obligation</string>
+    <string name="gate_personal_toggle_subtitle">Skips mechanical financial scoring — recorded respectfully as valuable recovery time.</string>
+
+    <string name="gate_q1_title">1. Cash Flow</string>
+    <string name="gate_q1_question">Does this task directly generate income?</string>
+    <string name="gate_q1_direct">Yes, fairly clear income</string>
+    <string name="gate_q1_future">Potential future income</string>
+    <string name="gate_q1_none">No</string>
+    <string name="gate_q1_unknown">Uncertain</string>
+
+    <string name="gate_q2_title">2. Strategic Alignment</string>
+    <string name="gate_q2_question">Does this support your current core focus?</string>
+
+    <string name="gate_q3_title">3. Asset Building</string>
+    <string name="gate_q3_question">Does this build long-term assets, skills, or leverage?</string>
+
+    <string name="gate_q4_title">4. Bottleneck</string>
+    <string name="gate_q4_question">Does this resolve a critical current bottleneck?</string>
+
+    <string name="gate_q5_title">5. Necessity</string>
+    <string name="gate_q5_question">Does this truly need to be done right now?</string>
+    <string name="gate_q5_now">Need to do now</string>
+    <string name="gate_q5_later">Can do later</string>
+    <string name="gate_q5_delegate">Delegate to AI / others</string>
+    <string name="gate_q5_eliminate">Can eliminate</string>
+
+    <string name="gate_answer_yes">Yes</string>
+    <string name="gate_answer_no">No</string>
+    <string name="gate_answer_unclear">Unclear</string>
+
+    <string name="gate_q6_title">6. Specific Outcome</string>
+    <string name="gate_q6_question">What concrete outcome do you want when you finish?</string>
+    <string name="gate_q6_hint">e.g. Ship 1 milestone deliverable, send 3 client proposals…</string>
+    <string name="gate_q6_vague_nudge">This outcome looks vague. Try defining a clear completion standard (a deliverable or count). You can still proceed if you wish.</string>
+
+    <string name="gate_duration_title">Committed time limit</string>
+    <string name="gate_duration_custom">Custom</string>
+    <string name="gate_duration_custom_hint">Minutes (5–360)</string>
+    <string name="gate_evaluate_button">See Decision Recommendation</string>
+    <string name="gate_error_empty_title">Please enter a task title first.</string>
+    <string name="gate_step_counter">Step %1$d of %2$d</string>
+    <string name="gate_step_task_question">What are you about to do?</string>
+    <string name="gate_step_task_subtitle">Write down the single concrete task you are considering right now.</string>
+    <string name="gate_step_project_question">Which project does this belong to?</string>
+    <string name="gate_step_project_subtitle">Pick a related project, or mark it as personal recovery &amp; obligations.</string>
+    <string name="gate_step_duration_question">How much time will you commit?</string>
+    <string name="gate_step_duration_subtitle">A clear time box sharpens execution and prevents drift.</string>
+    <string name="gate_recent_suggestions">Or pick a recent task</string>
+    <string name="gate_outcome_examples_title">Concrete examples:</string>
+    <string name="today_start_new_task_cta">Start a New Task</string>
+    <string name="today_outcomes_progress">%1$d/%2$d done</string>
+    <string name="projects_count_subtitle">%1$d active</string>
+    <string name="ideas_count_subtitle">%1$d saved</string>
+
+    <!-- Focus Gate Live Behavioral Feedback Reactions -->
+    <string name="gate_feedback_q1_direct_title">DIRECT CASH FLOW — PRIORITIZE NOW!</string>
+    <string name="gate_feedback_q1_direct_body">Clear real revenue — lock focus and ship this cleanly.</string>
+    <string name="gate_feedback_q1_future_title">FUTURE REVENUE LEVERAGE</string>
+    <string name="gate_feedback_q1_future_body">Good — define a measurable deliverable to turn potential into real cash.</string>
+    <string name="gate_feedback_q1_unknown_title">WARNING: UNCLEAR CASH IMPACT!</string>
+    <string name="gate_feedback_q1_unknown_body">Ambiguity is where FOMO and pseudo-productivity burn whole days. Are you over-researching?</string>
+    <string name="gate_feedback_q1_none_title">PAUSE — NO DIRECT INCOME!</string>
+    <string name="gate_feedback_q1_none_body">You\'re trading prime hours with no direct cash. Proceed only if it builds an asset or clears a real bottleneck.</string>
+
+    <string name="gate_feedback_q2_yes_title">ON-TARGET WITH YOUR CORE FOCUS!</string>
+    <string name="gate_feedback_q2_yes_body">Your attention is flowing straight into what matters most.</string>
+    <string name="gate_feedback_q2_unclear_title">WARNING: BLURRY GOAL ALIGNMENT!</string>
+    <string name="gate_feedback_q2_unclear_body">If you can\'t link this to your main goal, hours easily drift into motion without progress.</string>
+    <string name="gate_feedback_q2_no_title">OFF-TRACK FROM CORE FOCUS!</string>
+    <string name="gate_feedback_q2_no_body">Pause 5 seconds — is a shiny new idea stealing attention from your primary mission?</string>
+
+    <string name="gate_feedback_q3_yes_title">BUILDS COMPOUNDING ASSETS!</string>
+    <string name="gate_feedback_q3_yes_body">Today\'s effort keeps paying leverage for weeks ahead.</string>
+    <string name="gate_feedback_q3_unclear_title">WARNING: UNCLEAR LONG-TERM VALUE!</string>
+    <string name="gate_feedback_q3_unclear_body">Ask quickly: will this leave behind a reusable system, skill, or content asset?</string>
+    <string name="gate_feedback_q3_no_title">DISPOSABLE EFFORT — NO LASTING ASSET!</string>
+    <string name="gate_feedback_q3_no_body">No near-term cash and no lasting asset — cap the time tightly or cut it.</string>
+
+    <string name="gate_feedback_q4_yes_title">HITS THE REAL BOTTLENECK!</string>
+    <string name="gate_feedback_q4_yes_body">Removing this single constraint unlocks progress across your whole system.</string>
+    <string name="gate_feedback_q4_unclear_title">WARNING: UNCERTAIN BOTTLENECK!</string>
+    <string name="gate_feedback_q4_unclear_body">Optimizing non-bottlenecks feels busy while real results stay stuck.</string>
+    <string name="gate_feedback_q4_no_title">NOT YOUR MAIN BOTTLENECK!</string>
+    <string name="gate_feedback_q4_no_body">Watch out for premature tweaking on details that aren\'t actually blocking growth.</string>
+
+    <string name="gate_feedback_q5_now_title">EXECUTE NOW — LOCK IN FOCUS!</string>
+    <string name="gate_feedback_q5_now_body">Define a crisp deliverable and finish it in one focused block.</string>
+    <string name="gate_feedback_q5_later_title">NOT URGENT — DEFER IT!</string>
+    <string name="gate_feedback_q5_later_body">Move it to Someday and guard today\'s prime energy for higher-impact work.</string>
+    <string name="gate_feedback_q5_delegate_title">DELEGATE TO AI OR OTHERS!</string>
+    <string name="gate_feedback_q5_delegate_body">Automate or hand off so your mind stays reserved for high-leverage work.</string>
+    <string name="gate_feedback_q5_eliminate_title">CUT IT NOW TO PROTECT FOCUS!</string>
+    <string name="gate_feedback_q5_eliminate_body">Eliminating one unnecessary task is worth as much as finishing a major one.</string>
+    <string name="gate_select_option_prompt">Select an option to continue</string>
+    <string name="decision_start_anyway">Start session anyway</string>
+    <string name="decision_eliminate_recommended">Eliminate this task (Recommended)</string>
+
+    <!-- Decision Screen -->
+    <string name="decision_title">Pre-Work Decision</string>
+    <string name="decision_score_format">%1$d / 100</string>
+    <string name="decision_tier_high_value">High Value</string>
+    <string name="decision_tier_high_value_desc">High-impact work — worth prioritizing right now.</string>
+    <string name="decision_tier_strategic">Strategic Work</string>
+    <string name="decision_tier_strategic_desc">Valuable work — keep the outcome sharp and respect the time limit.</string>
+    <string name="decision_tier_reconsider">Reconsider</string>
+    <string name="decision_tier_reconsider_desc">Consider doing later or narrowing the scope first.</string>
+    <string name="decision_tier_noise">Potential Noise</string>
+    <string name="decision_tier_noise_desc">May not be worth your attention right now. It might be time to switch to something more important.</string>
+    <string name="decision_tier_personal">Personal &amp; Recovery</string>
+    <string name="decision_tier_personal_desc">Health, rest, family, and necessary obligations matter deeply — financial scoring is intentionally bypassed.</string>
+
+    <string name="decision_advisory_note">Scores guide your judgment; they are never an absolute verdict.</string>
+    <string name="decision_reasons_title">Why this recommendation</string>
+    <string name="decision_category_title">Work category (editable)</string>
+    <string name="decision_expected_outcome_label">Expected outcome</string>
+    <string name="decision_committed_time_label">Committed time</string>
+    <string name="decision_active_session_conflict">Another focus session is already active. Please complete or stop it before starting a new one.</string>
+    <string name="decision_go_to_active_session">Open active session</string>
+
+    <!-- Decision Reasons -->
+    <string name="reason_personal_exempt">Categorized as health, recovery, family, or essential personal obligation.</string>
+    <string name="reason_direct_cash">Directly contributes to clear near-term income.</string>
+    <string name="reason_future_cash">Has realistic potential to generate future revenue.</string>
+    <string name="reason_no_cash">Does not directly generate income right now.</string>
+    <string name="reason_strategic_yes">Directly aligned with your current strategic focus.</string>
+    <string name="reason_strategic_no">Not aligned with your current strategic focus.</string>
+    <string name="reason_bottleneck">Addresses a critical bottleneck holding back progress.</string>
+    <string name="reason_asset">Builds lasting skills, systems, or reusable assets.</string>
+    <string name="reason_urgent">Needs to be executed right now.</string>
+    <string name="reason_defer_delegate">Not urgent now — consider deferring or delegating.</string>
+    <string name="reason_eliminate">You noted this task could potentially be eliminated.</string>
+    <string name="reason_vague_outcome">The expected outcome is broad — clarify what done looks like before starting.</string>
+
+    <!-- Work Categories -->
+    <string name="cat_cash_flow">Cash Flow</string>
+    <string name="cat_growth">Growth</string>
+    <string name="cat_asset_building">Asset Building</string>
+    <string name="cat_maintenance">Maintenance</string>
+    <string name="cat_exploration">Exploration</string>
+    <string name="cat_potential_noise">Potential Noise</string>
+    <string name="cat_personal_recovery">Personal &amp; Recovery</string>
+
+    <!-- Focus Session Screen -->
+    <string name="session_title">Focus Session</string>
+    <string name="session_outcome_label">Target outcome</string>
+    <string name="session_no_outcome">Stay with this single commitment.</string>
+    <string name="session_remaining_label">Time remaining</string>
+    <string name="session_overtime_label">Past committed time</string>
+    <string name="session_elapsed_label">Active time: %1$s</string>
+    <string name="session_committed_label">Committed: %1$s</string>
+    <string name="session_pause">Pause</string>
+    <string name="session_resume">Resume</string>
+    <string name="session_finish_complete">Complete</string>
+    <string name="session_end_early">End early</string>
+    <string name="session_extend_button">Extend time</string>
+    <string name="session_time_up_banner">You\'ve completed your committed time for this task. What is the current result?</string>
+    <string name="session_extensions_count">Extended %1$d times</string>
+    <string name="session_not_found">Focus session not found.</string>
+
+    <!-- Extension Dialog -->
+    <string name="extend_dialog_title">Extend focus session</string>
+    <string name="extend_dialog_subtitle">Select an honest reason before adding more time.</string>
+    <string name="extend_duration_label">Minutes to add</string>
+    <string name="extend_reason_label">Reason for extension</string>
+    <string name="extend_reason_not_met">Outcome not met yet</string>
+    <string name="extend_reason_necessary">Necessary work came up</string>
+    <string name="extend_reason_estimate">Time estimate was inaccurate</string>
+    <string name="extend_reason_over_opt">Over-optimizing</string>
+    <string name="extend_reason_other">Other reason</string>
+    <string name="extend_note_hint">Short note (optional)</string>
+
+    <!-- Post-Work Review -->
+    <string name="review_title">Post-Work Review</string>
+    <string name="review_duration_summary">Active duration: %1$s</string>
+    <string name="review_q_outcome">Outcome result</string>
+    <string name="outcome_achieved">Achieved expected outcome</string>
+    <string name="outcome_partial">Partially achieved</string>
+    <string name="outcome_not_achieved">Not achieved</string>
+    <string name="outcome_no_longer_needed">No longer needed</string>
+
+    <string name="review_q_value">Actual value created</string>
+    <string name="value_generated_income">Generated income</string>
+    <string name="value_revenue_opp">Created revenue opportunity</string>
+    <string name="value_built_asset">Built an asset</string>
+    <string name="value_knowledge">Useful knowledge</string>
+    <string name="value_obligation">Completed necessary obligation</string>
+    <string name="value_no_clear">No clear value yet</string>
+
+    <string name="review_q_income">Actual income (optional)</string>
+    <string name="review_income_amount_hint">Amount (leave blank if none)</string>
+    <string name="income_status_received">Received</string>
+    <string name="income_status_earned_unpaid">Earned, unpaid</string>
+    <string name="income_status_projected">Projected (unconfirmed)</string>
+    <string name="review_income_projected_note">Projected income is tracked separately and never added to confirmed real income.</string>
+
+    <string name="review_q_note">Concrete result note</string>
+    <string name="review_note_hint">Briefly record what was produced…</string>
+
+    <string name="review_q_reflection">If you could redo this, would you spend time on it again?</string>
+    <string name="reflection_yes">Yes</string>
+    <string name="reflection_yes_less">Yes, with less time</string>
+    <string name="reflection_no">No</string>
+    <string name="review_save_button">Save to Activity Log</string>
+
+    <!-- Activity History -->
+    <string name="activity_title">Activity Log</string>
+    <string name="activity_filter_all">All</string>
+    <string name="activity_filter_completed">Completed</string>
+    <string name="activity_filter_someday">Someday</string>
+    <string name="activity_filter_delegated">Delegated</string>
+    <string name="activity_filter_eliminated">Eliminated</string>
+    <string name="activity_empty">No tasks in this list yet.</string>
+    <string name="activity_start_someday">Start session</string>
+    <string name="activity_re_evaluate">Re-evaluate</string>
+    <string name="activity_mark_done">Mark done</string>
+    <string name="activity_score_badge">%1$dpts</string>
+
+    <!-- Daily Planning -->
+    <string name="planning_title">Daily Planning</string>
+    <string name="planning_subtitle">Keep your day intentional — at most 3 key outcomes.</string>
+    <string name="planning_main_goal_label">Most important goal today</string>
+    <string name="planning_main_goal_hint">e.g. Deliver core revenue milestone and close 2 qualified leads</string>
+    <string name="planning_outcomes_label">Up to 3 key outcomes</string>
+    <string name="planning_outcome_1_hint">Outcome 1…</string>
+    <string name="planning_outcome_2_hint">Outcome 2…</string>
+    <string name="planning_outcome_3_hint">Outcome 3…</string>
+    <string name="planning_bottleneck_label">Bottleneck to resolve</string>
+    <string name="planning_bottleneck_hint">What is the single biggest constraint right now?</string>
+    <string name="planning_avoid_label">Work to avoid today</string>
+    <string name="planning_avoid_hint">e.g. Hunting new AI tools, premature tweaking</string>
+    <string name="planning_exploration_limit_label">Exploration &amp; research cap (minutes)</string>
+    <string name="planning_saved_toast">Today\'s plan saved</string>
+
+    <!-- Daily Review -->
+    <string name="daily_review_title">Daily Review</string>
+    <string name="daily_review_report_section">Today\'s factual summary</string>
+    <string name="daily_review_work_time">Work time</string>
+    <string name="daily_review_personal_time">Personal &amp; Recovery</string>
+    <string name="daily_review_confirmed_income">Confirmed income</string>
+    <string name="daily_review_pending_income">Earned, unpaid</string>
+    <string name="daily_review_completed_count">Achieved</string>
+    <string name="daily_review_unmet_count">Unmet</string>
+    <string name="daily_review_eliminated_count">Eliminated</string>
+    <string name="daily_review_extensions_count">Extensions</string>
+    <string name="daily_review_exploration_time">Exploration &amp; Research</string>
+    <string name="daily_review_unclear_time">Unclear value time</string>
+    <string name="daily_review_reflection_section">End-of-day reflection (skippable)</string>
+    <string name="daily_review_q1">1. What concrete outcomes did I actually create today?</string>
+    <string name="daily_review_q2">2. What unnecessary work consumed my time?</string>
+    <string name="daily_review_q3">3. What should I eliminate or delegate to AI?</string>
+    <string name="daily_review_q4">4. What pulled my attention away?</string>
+    <string name="daily_review_q5">5. What is tomorrow\'s single most important task?</string>
+    <string name="daily_review_skip_button">Skip reflection</string>
+    <string name="daily_review_saved_toast">Daily review saved</string>
+
+    <!-- Insights & Analytics -->
+    <string name="insights_title">Insights</string>
+    <string name="insights_range_day">Day</string>
+    <string name="insights_range_week">Week</string>
+    <string name="insights_range_month">Month</string>
+    <string name="insights_open_weekly_review">Weekly Review</string>
+    <string name="insights_insufficient_data">Not enough data in this range yet. Complete and review a few focus sessions to see reliable trends.</string>
+    <string name="insights_not_enough_short">Not enough data</string>
+
+    <string name="metric_outcome_completion">Outcome Completion Rate</string>
+    <string name="metric_high_value_ratio">High-Value Work Ratio</string>
+    <string name="metric_rev_per_hour">Revenue / Working Hour</string>
+    <string name="metric_actual_vs_planned">Actual / Committed</string>
+    <string name="metric_task_switches">Task switches</string>
+    <string name="metric_eliminated">Tasks eliminated</string>
+    <string name="metric_cash_flow_share">Cash Flow share</string>
+    <string name="metric_asset_share">Asset Building share</string>
+    <string name="metric_exploration_share">Exploration share</string>
+
+    <string name="insights_section_time_by_category">Time by work category</string>
+    <string name="insights_section_time_budget">Work time budget</string>
+    <string name="insights_time_budget_personal_note">Personal &amp; Recovery time (%1$s) is tracked separately and never counted against work budgets or wasted time.</string>
+    <string name="insights_budget_cash_flow">Cash Flow (%1$d%%)</string>
+    <string name="insights_budget_growth_asset">Growth &amp; Asset (%1$d%%)</string>
+    <string name="insights_budget_exploration">Exploration (%1$d%%)</string>
+    <string name="insights_budget_used_remaining">Used %1$s • Left %2$s</string>
+    <string name="insights_section_income">Income summary</string>
+    <string name="insights_income_confirmed">Confirmed (Received + Unpaid)</string>
+    <string name="insights_income_received">Received</string>
+    <string name="insights_income_pending">Earned, unpaid</string>
+    <string name="insights_income_projected">Projected (excluded from real income)</string>
+    <string name="insights_section_projects">By project</string>
+
+    <!-- Weekly Review -->
+    <string name="weekly_review_title">Weekly Review</string>
+    <string name="weekly_top_value_project">Highest-value project</string>
+    <string name="weekly_most_time_project">Most time-consuming project</string>
+    <string name="weekly_exploration_vs_execution">Exploration / Execution ratio</string>
+    <string name="weekly_goals_progress">Daily outcomes achieved</string>
+    <string name="weekly_unmet_tasks">Frequently unmet tasks</string>
+    <string name="weekly_extended_tasks">Frequently extended tasks</string>
+    <string name="weekly_suggestions_title">Data-backed suggestions</string>
+    <string name="weekly_next_focus_label">One core focus for next week</string>
+    <string name="weekly_next_focus_hint">Choose your single main priority for next week…</string>
+    <string name="weekly_notes_label">Review notes</string>
+    <string name="weekly_saved_toast">Weekly review saved</string>
+
+    <string name="weekly_insight_insufficient">Complete at least two reviewed work sessions this week to generate data-backed suggestions.</string>
+    <string name="weekly_insight_reduce_low">Unclear-value work took a notable share of your time — consider trimming or filtering stricter at Focus Gate.</string>
+    <string name="weekly_insight_increase_high">High-value work delivered strong outcomes — consider allocating more focused blocks to it.</string>
+    <string name="weekly_insight_review_project">At least one project took over an hour without achieved outcomes or confirmed income — consider pausing or narrowing it.</string>
+    <string name="weekly_insight_limit_explore">Exploration exceeded 20% of work time — consider setting a firm daily exploration cap.</string>
+    <string name="weekly_insight_extensions">Frequent extensions detected — try smaller deliverables or more realistic time limits.</string>
+    <string name="weekly_insight_balanced">Execution and time commitments looked well balanced this week.</string>
+
+    <!-- Projects Management -->
+    <string name="projects_title">Projects</string>
+    <string name="projects_add">Add Project</string>
+    <string name="projects_edit">Edit Project</string>
+    <string name="projects_empty">No projects yet. Create your first project.</string>
+    <string name="projects_too_many_active_warning">You have %1$d active projects running simultaneously. Consider pausing one to protect focus.</string>
+    <string name="projects_strategic_badge">Strategic Focus</string>
+    <string name="projects_set_strategic">Mark as strategic focus</string>
+    <string name="projects_name_label">Project name</string>
+    <string name="projects_goal_label">Main goal</string>
+    <string name="projects_role_label">Role (e.g. Cash Flow, Growth, Experiment)</string>
+    <string name="projects_status_label">Status</string>
+    <string name="projects_priority_label">Priority (1 highest – 5 lowest)</string>
+    <string name="projects_daily_limit_label">Daily time limit (min, optional)</string>
+    <string name="projects_weekly_limit_label">Weekly time limit (min, optional)</string>
+    <string name="projects_color_label">Accent color</string>
+    <string name="projects_stats_format">Invested %1$s</string>
+    <string name="projects_delete_confirm">Delete this project? Past tasks remain in your activity log.</string>
+
+    <string name="project_status_active">Active</string>
+    <string name="project_status_maintenance">Maintenance</string>
+    <string name="project_status_experiment">Experiment</string>
+    <string name="project_status_paused">Paused</string>
+    <string name="project_status_archived">Archived</string>
+
+    <!-- Idea Inbox -->
+    <string name="ideas_title">Idea Inbox</string>
+    <string name="ideas_calm_message">You don\'t need to pursue every opportunity today.</string>
+    <string name="ideas_add">Save Idea</string>
+    <string name="ideas_edit">Edit Idea</string>
+    <string name="ideas_empty">Your Idea Inbox is empty. Park new tools or ideas here without breaking current focus.</string>
+    <string name="ideas_title_label">Idea / tool / opportunity name</string>
+    <string name="ideas_desc_label">Short description</string>
+    <string name="ideas_url_label">URL (optional)</string>
+    <string name="ideas_reason_label">Why it caught your interest</string>
+    <string name="ideas_review_days_label">Review in how many days</string>
+    <string name="ideas_saved_on">Saved %1$s</string>
+    <string name="ideas_review_on">Review: %1$s</string>
+    <string name="ideas_evaluate_now">Send to Focus Gate</string>
+    <string name="ideas_archive">Archive</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_workspace">Workspace</string>
+    <string name="settings_manage_projects">Manage Projects</string>
+    <string name="settings_manage_ideas">Idea Inbox</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="theme_liquid_glass">Liquid Glass</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_theme_liquid_glass_hint">Bright, colorful translucent Liquid Glass visual style.</string>
+    <string name="settings_language_label">Language</string>
+    <string name="language_vi">Tiếng Việt</string>
+    <string name="language_en">English</string>
+
+    <string name="settings_section_reminders">Smart Reminders</string>
+    <string name="settings_notif_permission_missing">Notifications are turned off. Timers stay accurate, but background alerts will not be shown.</string>
+    <string name="settings_grant_notif">Enable notifications</string>
+    <string name="settings_mid_session_title">Mid-session check-in</string>
+    <string name="settings_mid_session_desc">Sends one gentle reflective prompt midway through a session.</string>
+    <string name="settings_periodic_title">Periodic check-in when idle</string>
+    <string name="settings_periodic_desc">Asks gently at intervals when no focus session is active.</string>
+    <string name="settings_periodic_interval">Check-in interval (minutes)</string>
+    <string name="settings_quiet_hours_title">Quiet hours</string>
+    <string name="settings_quiet_hours_desc">Silences mid-session and periodic reminders during rest hours (%1$s – %2$s).</string>
+    <string name="settings_quiet_start">Quiet start hour (0–23)</string>
+    <string name="settings_quiet_end">Quiet end hour (0–23)</string>
+    <string name="settings_default_extension">Default extension (minutes)</string>
+    <string name="settings_sound_profile_label">Focus reminder ringtone</string>
+    <string name="sound_profile_chime">Focus Gate Chime</string>
+    <string name="sound_profile_bell">Attentive Bell</string>
+    <string name="sound_profile_system">Phone Ringtone</string>
+    <string name="sound_profile_silent">Silent</string>
+    <string name="settings_pick_ringtone">Pick ringtone from device</string>
+    <string name="settings_current_ringtone">Selected: %1$s</string>
+    <string name="settings_default_system_ringtone">Default device ringtone</string>
+    <string name="settings_preview_ringtone">Test reminder ringtone</string>
+    <string name="settings_preview_warning">Test warning sound</string>
+    <string name="settings_sound_effects_title">In-app Focus Gate audio cues</string>
+    <string name="settings_sound_effects_desc">Play warning chimes on No / Unclear and an uplifting chime when locking in focus.</string>
+    <string name="settings_haptic_title">Haptic alert vibration</string>
+    <string name="settings_haptic_desc">Distinct vibration cues for distraction warnings and session completion.</string>
+
+    <string name="settings_section_weights">Decision Engine Weights</string>
+    <string name="settings_weights_desc">Tune scoring weights for your current season (total: %1$d).</string>
+    <string name="weight_cash_flow">Cash Flow</string>
+    <string name="weight_strategic">Strategic Alignment</string>
+    <string name="weight_bottleneck">Bottleneck</string>
+    <string name="weight_asset">Asset Building</string>
+    <string name="weight_necessity">Necessity Now</string>
+
+    <string name="settings_section_budget">Work Time Budget</string>
+    <string name="settings_budget_desc">Target share across work categories (total: %1$d%%). Personal &amp; recovery time is excluded.</string>
+    <string name="budget_daily_target_minutes">Daily work target (minutes)</string>
+
+    <string name="settings_section_data">Data &amp; Privacy</string>
+    <string name="settings_privacy_note">All data stays locally on your device, works fully offline, and is never shared externally.</string>
+    <string name="settings_export_json">Export JSON Backup</string>
+    <string name="settings_import_json">Import JSON Backup</string>
+    <string name="settings_export_csv">Export Activity CSV</string>
+    <string name="settings_clear_data">Delete All Data</string>
+    <string name="settings_clear_confirm_title">Delete all local data?</string>
+    <string name="settings_clear_confirm_body">This permanently removes all projects, tasks, sessions, income records, plans, and ideas on this device. Export a JSON backup first if you want a copy.</string>
+    <string name="settings_clear_confirm_prompt">Type DELETE to confirm:</string>
+    <string name="settings_clear_confirm_keyword">DELETE</string>
+    <string name="settings_backup_success">Data exported successfully.</string>
+    <string name="settings_import_success">Restored %1$d projects, %2$d tasks, %3$d sessions.</string>
+    <string name="settings_backup_error">Could not process file: %1$s</string>
+    <string name="settings_cleared_success">All local data deleted.</string>
+    <string name="settings_section_about">App Version</string>
+    <string name="settings_version_name_label">Version</string>
+    <string name="settings_version_code_label">Build number</string>
+    <string name="settings_build_type_label">Build variant</string>
+    <string name="settings_package_label">Package ID</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_ongoing_name">Active Focus Session</string>
+    <string name="notif_channel_ongoing_desc">Shows your ongoing focus session</string>
+    <string name="notif_channel_alerts_name">Focus Session Alerts</string>
+    <string name="notif_channel_alerts_desc">Mid-session prompts and session completion alerts</string>
+    <string name="notif_channel_periodic_name">Periodic Focus Check-ins</string>
+    <string name="notif_channel_periodic_desc">Gentle periodic reminders to protect attention</string>
+    <string name="notif_ongoing_subtitle">Committed until %1$s</string>
+    <string name="notif_ongoing_subtitle_with_outcome">Until %1$s • %2$s</string>
+    <string name="notif_mid_title_prefix">3-SEC FOCUS CHECK • %1$s</string>
+    <string name="notif_mid_prompt_1">Are you still on the task you committed to, or did attention drift?</string>
+    <string name="notif_mid_prompt_2">Is what\'s on your screen right now moving directly toward your target outcome?</string>
+    <string name="notif_mid_prompt_3">Are you creating REAL RESULTS or just staying busy?</string>
+    <string name="notif_mid_prompt_4">Did something pull you off your top priority? Snap back now!</string>
+    <string name="notif_session_ended_title">TIME UP • %1$s</string>
+    <string name="notif_session_ended_body">Committed time is up! What concrete outcome did you produce?</string>
+    <string name="notif_periodic_title">WHAT ARE YOU DOING RIGHT NOW?</string>
+    <string name="notif_periodic_body">5-second check: Does this create cash, build an asset, or clear a bottleneck?</string>
+    <string name="notif_exercise_title">TIME TO WORK OUT!</string>
+    <string name="notif_exercise_body">You\'ve completed %1$d/%2$d sessions this week. Take 15–30 minutes to move and recharge!</string>
+    <string name="notif_exercise_action_done">Done today ✓</string>
+
+    <!-- Exercise Tab -->
+    <string name="exercise_title">Exercise</string>
+    <string name="exercise_total_badge">%1$d total</string>
+    <string name="exercise_today_prompt_title">Did you exercise today?</string>
+    <string name="exercise_today_prompt_subtitle">Just 15–30 minutes of movement counts — consistency beats complexity.</string>
+    <string name="exercise_today_done_title">Great job! Done today</string>
+    <string name="exercise_today_done_subtitle">You\'ve completed %1$d/%2$d workouts this week.</string>
+    <string name="exercise_checkin_cta">I exercised today!</string>
+    <string name="exercise_undo_today">Undo today</string>
+    <string name="exercise_weekly_section_title">Weekly Calendar</string>
+    <string name="exercise_this_week">This week • %1$s</string>
+    <string name="exercise_last_week">Last week • %1$s</string>
+    <string name="exercise_prev_week">Previous week</string>
+    <string name="exercise_next_week">Next week</string>
+    <string name="exercise_sessions_of_target">/ %1$d sessions</string>
+    <string name="exercise_goal_reached">Weekly goal reached!</string>
+    <string name="exercise_sessions_left">%1$d left this week</string>
+    <string name="exercise_calendar_tap_hint">Tap any day in the week to mark or unmark it.</string>
+    <string name="exercise_weekly_target_label">Weekly session goal</string>
+    <string name="exercise_target_chip">%1$d days</string>
+    <string name="exercise_reminder_section_title">Exercise Reminder</string>
+    <string name="exercise_reminder_toggle_title">Daily workout reminder</string>
+    <string name="exercise_reminder_toggle_desc">Automatically skips notifying you on days you\'ve already checked in.</string>
+    <string name="exercise_reminder_time_label">Daily reminder time</string>
+    <string name="exercise_pick_time">Change time</string>
+    <string name="exercise_reminder_days_label">Reminder days</string>
+    <string name="exercise_next_day_today">today</string>
+    <string name="exercise_next_day_tomorrow">tomorrow</string>
+    <string name="exercise_next_reminder">Next reminder: %1$s %2$s</string>
+    <string name="exercise_next_reminder_after_done">Done today ✓ • Next reminder at %1$s %2$s</string>
+    <string name="weekday_short_mon">Mon</string>
+    <string name="weekday_short_tue">Tue</string>
+    <string name="weekday_short_wed">Wed</string>
+    <string name="weekday_short_thu">Thu</string>
+    <string name="weekday_short_fri">Fri</string>
+    <string name="weekday_short_sat">Sat</string>
+    <string name="weekday_short_sun">Sun</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Focus Gate</string>
+    <string name="widget_description">View today\'s focus, active session, and open Focus Gate fast.</string>
+    <string name="widget_today_focus_label">TODAY\'S FOCUS</string>
+    <string name="widget_no_goal_yet">No core focus set yet</string>
+    <string name="widget_minutes_left">%1$dm left</string>
+    <string name="widget_time_up">Time up</string>
+    <string name="widget_btn_start_task">+ New Task</string>
+    <string name="widget_btn_quick_idea">Idea</string>
+</resources>

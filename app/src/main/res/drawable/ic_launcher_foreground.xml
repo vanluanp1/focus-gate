@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft Liquid Glass translucent inner squircle tile (inside adaptive safe zone) -->
+    <path
+        android:pathData="M40,26 L68,26 C75.7,26 82,32.3 82,40 L82,68 C82,75.7 75.7,82 68,82 L40,82 C32.3,82 26,75.7 26,68 L26,40 C26,32.3 32.3,26 40,26 Z"
+        android:strokeWidth="1.5">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="82"
+                android:endY="82"
+                android:startX="26"
+                android:startY="26"
+                android:type="linear">
+                <item android:color="#61FFFFFF" android:offset="0.0" />
+                <item android:color="#2EFFFFFF" android:offset="0.52" />
+                <item android:color="#1AFFFFFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="82"
+                android:endY="82"
+                android:startX="26"
+                android:startY="26"
+                android:type="linear">
+                <item android:color="#E6FFFFFF" android:offset="0.0" />
+                <item android:color="#66BAE6FD" android:offset="0.5" />
+                <item android:color="#B8FFFFFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glossy curved top glass reflection highlight -->
+    <path android:pathData="M40,27.5 L68,27.5 C74.4,27.5 79.8,32.2 80.4,38.4 C70,43.5 55,46.5 27.6,41.5 L27.6,40 C27.6,33.1 33.1,27.5 40,27.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="46"
+                android:startX="54"
+                android:startY="27.5"
+                android:type="linear">
+                <item android:color="#52FFFFFF" android:offset="0.0" />
+                <item android:color="#00FFFFFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft radial golden-cyan aura behind focal spark -->
+    <path android:pathData="M54,53 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="53"
+                android:gradientRadius="17"
+                android:type="radial">
+                <item android:color="#80FEF08A" android:offset="0.0" />
+                <item android:color="#3338BDF8" android:offset="0.55" />
+                <item android:color="#0038BDF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle depth shadow beneath Focus Gate arch -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M38.5,73.5 L38.5,51.5 C38.5,42.5 45.4,36 54,36 C62.6,36 69.5,42.5 69.5,51.5 L69.5,73.5"
+        android:strokeColor="#2E0F172A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.4" />
+
+    <!-- Precision Focus Gate Arch -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M38.5,71.8 L38.5,49.8 C38.5,40.8 45.4,34.3 54,34.3 C62.6,34.3 69.5,40.8 69.5,49.8 L69.5,71.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.8">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="70"
+                android:endY="72"
+                android:startX="38"
+                android:startY="34"
+                android:type="linear">
+                <item android:color="#FFFFFFFF" android:offset="0.0" />
+                <item android:color="#FFE0F2FE" android:offset="0.6" />
+                <item android:color="#FFD8B4FE" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sleek luminous threshold base line -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M33.5,72.2 L74.5,72.2"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4" />
+
+    <!-- Radiant 4-point Focus Compass Star centered inside the gate -->
+    <path android:pathData="M54,42 Q55.6,51.4 65,53 Q55.6,54.6 54,64 Q52.4,54.6 43,53 Q52.4,51.4 54,42 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="65"
+                android:endY="64"
+                android:startX="43"
+                android:startY="42"
+                android:type="linear">
+                <item android:color="#FFFFFFFF" android:offset="0.0" />
+                <item android:color="#FFFEF08A" android:offset="0.55" />
+                <item android:color="#FFFBBF24" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Pure white focal pinpoint & prism glint -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,53 m-2.3,0 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />
+    <path
+        android:fillColor="#D9FFFFFF"
+        android:pathData="M62.5,44.2 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+</vector>

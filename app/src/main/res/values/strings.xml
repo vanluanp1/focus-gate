@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity -->
+    <string name="app_name">Focus Gate</string>
+    <string name="app_tagline">Trước khi làm nhiều hơn, hãy xác định điều gì thực sự đáng làm.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_today">Hôm nay</string>
+    <string name="nav_exercise">Thể dục</string>
+    <string name="nav_activity">Nhật ký</string>
+    <string name="nav_insights">Phân tích</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <!-- Common Actions -->
+    <string name="action_back">Quay lại</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_continue">Tiếp tục</string>
+    <string name="action_skip">Bỏ qua</string>
+    <string name="action_complete">Hoàn thành</string>
+    <string name="action_extend">Gia hạn</string>
+    <string name="action_stop">Dừng lại</string>
+    <string name="action_start_now">Bắt đầu ngay</string>
+    <string name="action_defer_someday">Để sau</string>
+    <string name="action_delegate">Giao cho AI / người khác</string>
+    <string name="action_eliminate">Loại bỏ</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_reset_defaults">Khôi phục mặc định</string>
+    <string name="action_confirm">Xác nhận</string>
+
+    <!-- Status Labels -->
+    <string name="status_running">Đang tập trung</string>
+    <string name="status_paused">Đang tạm dừng</string>
+    <string name="status_awaiting_review">Chờ đánh giá</string>
+    <string name="status_completed">Hoàn thành</string>
+    <string name="status_ended_early">Kết thúc sớm</string>
+    <string name="status_in_progress">Đang làm</string>
+    <string name="status_someday">Để sau</string>
+    <string name="status_delegated">Đã giao</string>
+    <string name="status_eliminated">Đã loại bỏ</string>
+
+    <!-- Today / Home Screen -->
+    <string name="today_focus_goal_label">Mục tiêu trọng tâm hôm nay</string>
+    <string name="today_no_goal_prompt">Chưa đặt mục tiêu trọng tâm cho hôm nay.</string>
+    <string name="today_plan_day">Lập kế hoạch ngày</string>
+    <string name="today_edit_plan">Sửa kế hoạch</string>
+    <string name="today_daily_review">Đánh giá cuối ngày</string>
+    <string name="today_switch_theme">Đổi giao diện nhanh</string>
+    <string name="today_key_outcomes_title">Kết quả quan trọng (tối đa 3)</string>
+    <string name="today_cta_heading">Bạn chuẩn bị làm gì?</string>
+    <string name="today_cta_subtitle">Dừng 20 giây để chọn đúng việc trước khi bắt đầu.</string>
+    <string name="today_quick_input_placeholder_1">Hoàn thiện tính năng bàn giao chính</string>
+    <string name="today_quick_input_placeholder_2">Xuất bản bài viết giới thiệu sản phẩm</string>
+    <string name="today_quick_input_placeholder_3">Đánh giá công cụ tự động hóa mới</string>
+    <string name="today_quick_input_placeholder_4">Tối ưu trang giới thiệu sản phẩm</string>
+    <string name="today_quick_input_placeholder_5">Nghiên cứu ý tưởng thử nghiệm mới</string>
+    <string name="today_start_gate_button">Đánh giá qua Focus Gate</string>
+    <string name="today_active_session_banner">Phiên đang hoạt động</string>
+    <string name="today_resume_session">Mở phiên hiện tại</string>
+    <string name="today_pending_review_banner">Phiên vừa kết thúc — chờ đánh giá</string>
+    <string name="today_open_review">Đánh giá ngay</string>
+    <string name="today_metric_focus_time">Tập trung hôm nay</string>
+    <string name="today_metric_income">Thu nhập hôm nay</string>
+    <string name="today_metric_no_income">Chưa ghi nhận</string>
+    <string name="today_recent_tasks">Công việc gần đây</string>
+    <string name="today_quick_access_projects">Dự án</string>
+    <string name="today_quick_access_ideas">Hộp ý tưởng</string>
+    <string name="today_exploration_over_budget">Bạn đã sử dụng hết thời gian khám phá dự kiến hôm nay. Hãy cân nhắc quay lại công việc trọng tâm.</string>
+
+    <!-- Focus Gate Questionnaire -->
+    <string name="gate_title">Focus Gate</string>
+    <string name="gate_subtitle">Đánh giá nhanh trong 15–30 giây trước khi cam kết thời gian.</string>
+    <string name="gate_task_title_label">Tên công việc</string>
+    <string name="gate_task_title_hint">Nhập tên công việc cụ thể…</string>
+    <string name="gate_project_label">Dự án liên quan</string>
+    <string name="gate_no_project">Không thuộc dự án cụ thể</string>
+    <string name="gate_personal_toggle_title">Sức khỏe, nghỉ ngơi, gia đình hoặc nghĩa vụ cá nhân</string>
+    <string name="gate_personal_toggle_subtitle">Không chấm điểm tài chính máy móc — ghi nhận như thời gian phục hồi có giá trị.</string>
+
+    <string name="gate_q1_title">1. Khả năng tạo dòng tiền</string>
+    <string name="gate_q1_question">Công việc này có trực tiếp tạo ra thu nhập không?</string>
+    <string name="gate_q1_direct">Có, thu nhập khá rõ ràng</string>
+    <string name="gate_q1_future">Có thể tạo thu nhập về sau</string>
+    <string name="gate_q1_none">Không</string>
+    <string name="gate_q1_unknown">Chưa xác định</string>
+
+    <string name="gate_q2_title">2. Phù hợp mục tiêu chiến lược</string>
+    <string name="gate_q2_question">Công việc này có phục vụ mục tiêu trọng tâm hiện tại không?</string>
+
+    <string name="gate_q3_title">3. Xây dựng tài sản dài hạn</string>
+    <string name="gate_q3_question">Công việc này có tạo tài sản, kỹ năng hoặc lợi thế lâu dài không?</string>
+
+    <string name="gate_q4_title">4. Giải quyết điểm nghẽn</string>
+    <string name="gate_q4_question">Công việc này có gỡ điểm nghẽn quan trọng hiện tại không?</string>
+
+    <string name="gate_q5_title">5. Tính cần thiết lúc này</string>
+    <string name="gate_q5_question">Việc này có thực sự cần làm ngay bây giờ không?</string>
+    <string name="gate_q5_now">Cần làm ngay</string>
+    <string name="gate_q5_later">Có thể làm sau</string>
+    <string name="gate_q5_delegate">Giao cho AI / người khác</string>
+    <string name="gate_q5_eliminate">Có thể loại bỏ</string>
+
+    <string name="gate_answer_yes">Có</string>
+    <string name="gate_answer_no">Không</string>
+    <string name="gate_answer_unclear">Chưa rõ</string>
+
+    <string name="gate_q6_title">6. Kết quả đầu ra cụ thể</string>
+    <string name="gate_q6_question">Kết quả bạn muốn đạt được sau phiên này là gì?</string>
+    <string name="gate_q6_hint">VD: Hoàn thành 1 hạng mục bàn giao, gửi đề xuất cho 3 khách hàng…</string>
+    <string name="gate_q6_vague_nudge">Kết quả còn hơi chung chung. Hãy thử nêu tiêu chí hoàn thành cụ thể hơn (ví dụ số lượng hoặc đầu ra nhìn thấy được). Bạn vẫn có thể tiếp tục nếu muốn.</string>
+
+    <string name="gate_duration_title">Giới hạn thời gian cam kết</string>
+    <string name="gate_duration_custom">Tùy chỉnh</string>
+    <string name="gate_duration_custom_hint">Số phút (5–360)</string>
+    <string name="gate_evaluate_button">Xem đề xuất quyết định</string>
+    <string name="gate_error_empty_title">Hãy nhập tên công việc trước khi đánh giá.</string>
+    <string name="gate_step_counter">Bước %1$d / %2$d</string>
+    <string name="gate_step_task_question">Bạn chuẩn bị làm gì?</string>
+    <string name="gate_step_task_subtitle">Viết ngắn gọn một việc cụ thể bạn định bắt đầu ngay bây giờ.</string>
+    <string name="gate_step_project_question">Công việc này thuộc nhóm nào?</string>
+    <string name="gate_step_project_subtitle">Chọn dự án liên quan, hoặc đánh dấu là thời gian phục hồi cá nhân.</string>
+    <string name="gate_step_duration_question">Bạn cam kết bao nhiêu thời gian?</string>
+    <string name="gate_step_duration_subtitle">Đặt giới hạn rõ ràng giúp bạn tập trung và tránh kéo dài vô thức.</string>
+    <string name="gate_recent_suggestions">Hoặc chọn nhanh việc gần đây</string>
+    <string name="gate_outcome_examples_title">Ví dụ kết quả cụ thể:</string>
+    <string name="today_start_new_task_cta">Bắt đầu một việc mới</string>
+    <string name="today_outcomes_progress">%1$d/%2$d hoàn thành</string>
+    <string name="projects_count_subtitle">%1$d đang chạy</string>
+    <string name="ideas_count_subtitle">%1$d đang lưu</string>
+
+    <!-- Focus Gate Live Behavioral Feedback Reactions -->
+    <string name="gate_feedback_q1_direct_title">CHUẨN DÒNG TIỀN — ƯU TIÊN LÀM NGAY!</string>
+    <string name="gate_feedback_q1_direct_body">Việc tạo thu nhập rõ ràng nhất — khóa sự tập trung và chốt xong gọn.</string>
+    <string name="gate_feedback_q1_future_title">ĐÒN BẨY DOANH THU TƯƠNG LAI</string>
+    <string name="gate_feedback_q1_future_body">Tốt — nhớ chốt đầu ra đo lường được để biến tiềm năng thành tiền thật.</string>
+    <string name="gate_feedback_q1_unknown_title">CẢNH BÁO: MƠ HỒ VỀ DÒNG TIỀN!</string>
+    <string name="gate_feedback_q1_unknown_body">Sự mơ hồ là cái bẫy lớn nhất của FOMO và năng suất giả. Bạn có đang nghiên cứu quá nhiều không?</string>
+    <string name="gate_feedback_q1_none_title">DỪNG LẠI — KHÔNG TẠO THU NHẬP!</string>
+    <string name="gate_feedback_q1_none_body">Bạn sắp đổi thời gian quý nhất cho việc chưa có tiền. Chỉ nên tiếp tục nếu thực sự xây tài sản hoặc gỡ điểm nghẽn lớn.</string>
+
+    <string name="gate_feedback_q2_yes_title">ĐÚNG TRỤC MỤC TIÊU TRỌNG TÂM!</string>
+    <string name="gate_feedback_q2_yes_body">Năng lượng đang đi thẳng vào mục tiêu quan trọng nhất của bạn.</string>
+    <string name="gate_feedback_q2_unclear_title">CẢNH BÁO: MỤC TIÊU ĐANG MỜ!</string>
+    <string name="gate_feedback_q2_unclear_body">Không rõ việc này phục vụ mục tiêu nào là dấu hiệu rõ nhất của việc làm lan man.</string>
+    <string name="gate_feedback_q2_no_title">LỆCH KHỎI MỤC TIÊU TRỌNG TÂM!</string>
+    <string name="gate_feedback_q2_no_body">Dừng 5 giây — có phải một ý tưởng mới đang cướp sự tập trung khỏi dự án chính không?</string>
+
+    <string name="gate_feedback_q3_yes_title">TÍCH LŨY TÀI SẢN DÀI HẠN!</string>
+    <string name="gate_feedback_q3_yes_body">Công sức hôm nay sẽ tạo lãi kép và lợi thế cho nhiều tuần sau.</string>
+    <string name="gate_feedback_q3_unclear_title">CẢNH BÁO: CHƯA RÕ GIÁ TRỊ TÍCH LŨY!</string>
+    <string name="gate_feedback_q3_unclear_body">Hãy hỏi nhanh: làm xong việc này có để lại quy trình, nội dung hay kỹ năng dùng lại không?</string>
+    <string name="gate_feedback_q3_no_title">LÀM XONG LÀ HẾT — KHÔNG TẠO TÀI SẢN!</string>
+    <string name="gate_feedback_q3_no_body">Nếu vừa không có tiền ngay vừa không tạo tài sản, hãy cân nhắc cắt giảm hoặc giới hạn thời gian thật ngắn.</string>
+
+    <string name="gate_feedback_q4_yes_title">ĐÁNH TRÚNG ĐIỂM NGHẼN CỐT LÕI!</string>
+    <string name="gate_feedback_q4_yes_body">Gỡ đúng nút thắt này sẽ kéo toàn bộ tiến độ bứt phá.</string>
+    <string name="gate_feedback_q4_unclear_title">CẢNH BÁO: CHƯA RÕ CÓ PHẢI NÚT THẮT!</string>
+    <string name="gate_feedback_q4_unclear_body">Tối ưu thứ không phải điểm nghẽn chỉ tạo cảm giác bận rộn mà kết quả đứng yên.</string>
+    <string name="gate_feedback_q4_no_title">KHÔNG PHẢI ĐIỂM NGHẼN HIỆN TẠI!</string>
+    <string name="gate_feedback_q4_no_body">Cẩn thận bẫy tối ưu sớm những chi tiết chưa thật sự cản trở kết quả.</string>
+
+    <string name="gate_feedback_q5_now_title">ĐÚNG LÚC THỰC THI — KHÓA TẬP TRUNG!</string>
+    <string name="gate_feedback_q5_now_body">Chốt đầu ra rõ ràng và làm dứt điểm trong một phiên duy nhất.</string>
+    <string name="gate_feedback_q5_later_title">CHƯA GẤP LÚC NÀY — NÊN ĐỂ SAU!</string>
+    <string name="gate_feedback_q5_later_body">Đẩy sang danh sách Để sau để giữ 100% tập trung cho việc tạo kết quả ngay hôm nay.</string>
+    <string name="gate_feedback_q5_delegate_title">NÊN GIAO CHO AI HOẶC NGƯỜI KHÁC!</string>
+    <string name="gate_feedback_q5_delegate_body">Dùng AI hoặc ủy thác để giữ trí óc bạn cho phần việc giá trị cao nhất.</string>
+    <string name="gate_feedback_q5_eliminate_title">BỎ NGAY ĐỂ BẢO VỆ SỰ TẬP TRUNG!</string>
+    <string name="gate_feedback_q5_eliminate_body">Loại bỏ 1 việc không cần thiết có giá trị ngang hoàn thành 1 việc lớn.</string>
+    <string name="gate_select_option_prompt">Chọn một phương án để tiếp tục</string>
+    <string name="decision_start_anyway">Vẫn bắt đầu phiên</string>
+    <string name="decision_eliminate_recommended">Loại bỏ việc này (Khuyên dùng)</string>
+
+    <!-- Decision Screen -->
+    <string name="decision_title">Quyết định trước khi làm</string>
+    <string name="decision_score_format">%1$d / 100 điểm</string>
+    <string name="decision_tier_high_value">Giá trị cao (High Value)</string>
+    <string name="decision_tier_high_value_desc">Công việc có giá trị cao, nên ưu tiên thực hiện ngay.</string>
+    <string name="decision_tier_strategic">Việc chiến lược (Strategic Work)</string>
+    <string name="decision_tier_strategic_desc">Công việc có giá trị, cần giữ rõ đầu ra và giới hạn thời gian.</string>
+    <string name="decision_tier_reconsider">Cân nhắc lại (Reconsider)</string>
+    <string name="decision_tier_reconsider_desc">Cân nhắc làm sau, thu hẹp phạm vi hoặc kiểm tra lại ưu tiên.</string>
+    <string name="decision_tier_noise">Nguy cơ nhiễu (Potential Noise)</string>
+    <string name="decision_tier_noise_desc">Có thể chưa đáng dành thời gian lúc này. Có thể đã đến lúc chuyển sang việc quan trọng hơn.</string>
+    <string name="decision_tier_personal">Cá nhân &amp; Phục hồi</string>
+    <string name="decision_tier_personal_desc">Sức khỏe, nghỉ ngơi, gia đình và nghĩa vụ cần thiết luôn có giá trị — không áp dụng thang điểm tài chính.</string>
+
+    <string name="decision_advisory_note">Điểm số chỉ hỗ trợ bạn ra quyết định, không phải kết luận tuyệt đối.</string>
+    <string name="decision_reasons_title">Lý do đánh giá</string>
+    <string name="decision_category_title">Phân loại công việc (có thể đổi)</string>
+    <string name="decision_expected_outcome_label">Kết quả dự kiến</string>
+    <string name="decision_committed_time_label">Thời gian cam kết</string>
+    <string name="decision_active_session_conflict">Bạn đang có một phiên tập trung khác chưa kết thúc. Hãy hoàn tất phiên hiện tại trước khi bắt đầu phiên mới.</string>
+    <string name="decision_go_to_active_session">Mở phiên đang chạy</string>
+
+    <!-- Decision Reasons -->
+    <string name="reason_personal_exempt">Thuộc nhóm sức khỏe, phục hồi hoặc nghĩa vụ cá nhân cần thiết.</string>
+    <string name="reason_direct_cash">Tạo dòng tiền trực tiếp và tương đối rõ ràng.</string>
+    <string name="reason_future_cash">Có tiềm năng tạo thu nhập trong tương lai.</string>
+    <string name="reason_no_cash">Chưa trực tiếp tạo ra dòng tiền ở hiện tại.</string>
+    <string name="reason_strategic_yes">Phù hợp với mục tiêu trọng tâm hiện tại.</string>
+    <string name="reason_strategic_no">Chưa gắn trực tiếp với mục tiêu trọng tâm hiện tại.</string>
+    <string name="reason_bottleneck">Giải quyết trực tiếp điểm nghẽn quan trọng.</string>
+    <string name="reason_asset">Góp phần xây dựng tài sản, kỹ năng hoặc hệ thống dài hạn.</string>
+    <string name="reason_urgent">Cần thực hiện ngay ở thời điểm này.</string>
+    <string name="reason_defer_delegate">Chưa bắt buộc làm ngay — có thể xếp sau hoặc ủy thác.</string>
+    <string name="reason_eliminate">Chính bạn nhận thấy công việc này có thể loại bỏ.</string>
+    <string name="reason_vague_outcome">Kết quả đầu ra chưa thật sự cụ thể — nên chốt rõ tiêu chí xong trước khi làm.</string>
+
+    <!-- Work Categories -->
+    <string name="cat_cash_flow">Dòng tiền</string>
+    <string name="cat_growth">Tăng trưởng</string>
+    <string name="cat_asset_building">Xây tài sản</string>
+    <string name="cat_maintenance">Duy trì</string>
+    <string name="cat_exploration">Khám phá</string>
+    <string name="cat_potential_noise">Nguy cơ nhiễu</string>
+    <string name="cat_personal_recovery">Cá nhân &amp; Phục hồi</string>
+
+    <!-- Focus Session Screen -->
+    <string name="session_title">Phiên tập trung</string>
+    <string name="session_outcome_label">Kết quả cần đạt</string>
+    <string name="session_no_outcome">Giữ tập trung vào đúng một việc này.</string>
+    <string name="session_remaining_label">Thời gian còn lại</string>
+    <string name="session_overtime_label">Đã quá thời gian cam kết</string>
+    <string name="session_elapsed_label">Đã thực hiện: %1$s</string>
+    <string name="session_committed_label">Cam kết: %1$s</string>
+    <string name="session_pause">Tạm dừng</string>
+    <string name="session_resume">Tiếp tục</string>
+    <string name="session_finish_complete">Hoàn thành</string>
+    <string name="session_end_early">Kết thúc sớm</string>
+    <string name="session_extend_button">Gia hạn thêm</string>
+    <string name="session_time_up_banner">Bạn đã dành trọn thời gian cam kết cho công việc này. Kết quả hiện tại là gì?</string>
+    <string name="session_extensions_count">Đã gia hạn %1$d lần</string>
+    <string name="session_not_found">Không tìm thấy phiên làm việc.</string>
+
+    <!-- Extension Dialog -->
+    <string name="extend_dialog_title">Gia hạn phiên tập trung</string>
+    <string name="extend_dialog_subtitle">Chọn lý do trung thực trước khi thêm thời gian.</string>
+    <string name="extend_duration_label">Thêm bao nhiêu phút?</string>
+    <string name="extend_reason_label">Lý do gia hạn</string>
+    <string name="extend_reason_not_met">Chưa đạt kết quả</string>
+    <string name="extend_reason_necessary">Phát sinh công việc cần thiết</string>
+    <string name="extend_reason_estimate">Ước lượng thời gian chưa chính xác</string>
+    <string name="extend_reason_over_opt">Đang tối ưu quá mức</string>
+    <string name="extend_reason_other">Lý do khác</string>
+    <string name="extend_note_hint">Ghi chú ngắn (tùy chọn)</string>
+
+    <!-- Post-Work Review -->
+    <string name="review_title">Đánh giá sau công việc</string>
+    <string name="review_duration_summary">Thời gian thực hiện: %1$s</string>
+    <string name="review_q_outcome">Kết quả công việc</string>
+    <string name="outcome_achieved">Đạt kết quả dự kiến</string>
+    <string name="outcome_partial">Đạt một phần</string>
+    <string name="outcome_not_achieved">Không đạt</string>
+    <string name="outcome_no_longer_needed">Không còn cần thiết</string>
+
+    <string name="review_q_value">Giá trị thực tế</string>
+    <string name="value_generated_income">Tạo ra thu nhập</string>
+    <string name="value_revenue_opp">Tạo cơ hội doanh thu</string>
+    <string name="value_built_asset">Xây dựng tài sản</string>
+    <string name="value_knowledge">Tạo ra kiến thức hữu ích</string>
+    <string name="value_obligation">Hoàn thành nghĩa vụ cần thiết</string>
+    <string name="value_no_clear">Chưa tạo ra giá trị rõ ràng</string>
+
+    <string name="review_q_income">Thu nhập thực tế (nếu có)</string>
+    <string name="review_income_amount_hint">Nhập số tiền (để trống nếu không có)</string>
+    <string name="income_status_received">Đã nhận</string>
+    <string name="income_status_earned_unpaid">Đã kiếm, chờ thanh toán</string>
+    <string name="income_status_projected">Dự kiến (chưa xác nhận)</string>
+    <string name="review_income_projected_note">Thu nhập dự kiến được lưu riêng và không cộng vào thu nhập thực tế.</string>
+
+    <string name="review_q_note">Kết quả cụ thể</string>
+    <string name="review_note_hint">Ghi ngắn kết quả bạn đã tạo ra…</string>
+
+    <string name="review_q_reflection">Nếu được làm lại, bạn có tiếp tục dành thời gian cho việc này không?</string>
+    <string name="reflection_yes">Có</string>
+    <string name="reflection_yes_less">Có, nhưng ít thời gian hơn</string>
+    <string name="reflection_no">Không</string>
+    <string name="review_save_button">Lưu vào nhật ký</string>
+
+    <!-- Activity History -->
+    <string name="activity_title">Nhật ký công việc</string>
+    <string name="activity_filter_all">Tất cả</string>
+    <string name="activity_filter_completed">Hoàn thành</string>
+    <string name="activity_filter_someday">Để sau</string>
+    <string name="activity_filter_delegated">Đã giao</string>
+    <string name="activity_filter_eliminated">Đã loại bỏ</string>
+    <string name="activity_empty">Chưa có công việc nào trong mục này.</string>
+    <string name="activity_start_someday">Bắt đầu phiên</string>
+    <string name="activity_re_evaluate">Đánh giá lại</string>
+    <string name="activity_mark_done">Đánh dấu xong</string>
+    <string name="activity_score_badge">%1$dđ</string>
+
+    <!-- Daily Planning -->
+    <string name="planning_title">Lập kế hoạch đầu ngày</string>
+    <string name="planning_subtitle">Giữ ngày làm việc gọn gàng — tối đa 3 kết quả quan trọng.</string>
+    <string name="planning_main_goal_label">Mục tiêu quan trọng nhất hôm nay</string>
+    <string name="planning_main_goal_hint">VD: Hoàn tất hạng mục tạo doanh thu và chốt 2 khách hàng tiềm năng</string>
+    <string name="planning_outcomes_label">Tối đa 3 kết quả cần đạt</string>
+    <string name="planning_outcome_1_hint">Kết quả 1…</string>
+    <string name="planning_outcome_2_hint">Kết quả 2…</string>
+    <string name="planning_outcome_3_hint">Kết quả 3…</string>
+    <string name="planning_bottleneck_label">Điểm nghẽn cần giải quyết</string>
+    <string name="planning_bottleneck_hint">Điều gì đang chặn tiến độ nhất?</string>
+    <string name="planning_avoid_label">Công việc cần tránh hôm nay</string>
+    <string name="planning_avoid_hint">VD: Tìm thêm công cụ AI mới, chỉnh sửa chi tiết nhỏ</string>
+    <string name="planning_exploration_limit_label">Giới hạn thời gian khám phá &amp; nghiên cứu (phút)</string>
+    <string name="planning_saved_toast">Đã lưu kế hoạch hôm nay</string>
+
+    <!-- Daily Review -->
+    <string name="daily_review_title">Đánh giá cuối ngày</string>
+    <string name="daily_review_report_section">Tổng kết thực tế hôm nay</string>
+    <string name="daily_review_work_time">Thời gian làm việc</string>
+    <string name="daily_review_personal_time">Cá nhân &amp; Phục hồi</string>
+    <string name="daily_review_confirmed_income">Thu nhập thực tế</string>
+    <string name="daily_review_pending_income">Chờ thanh toán</string>
+    <string name="daily_review_completed_count">Đạt kết quả</string>
+    <string name="daily_review_unmet_count">Chưa đạt</string>
+    <string name="daily_review_eliminated_count">Chủ động loại bỏ</string>
+    <string name="daily_review_extensions_count">Số lần gia hạn</string>
+    <string name="daily_review_exploration_time">Khám phá &amp; Nghiên cứu</string>
+    <string name="daily_review_unclear_time">Giá trị chưa rõ ràng</string>
+    <string name="daily_review_reflection_section">Câu hỏi phản tư (có thể bỏ qua)</string>
+    <string name="daily_review_q1">1. Hôm nay tôi đã thực sự tạo ra kết quả gì?</string>
+    <string name="daily_review_q2">2. Tôi đã dành thời gian cho công việc không cần thiết nào?</string>
+    <string name="daily_review_q3">3. Có công việc nào tôi nên loại bỏ hoặc giao cho AI?</string>
+    <string name="daily_review_q4">4. Điều gì khiến tôi mất tập trung?</string>
+    <string name="daily_review_q5">5. Việc quan trọng nhất của ngày mai là gì?</string>
+    <string name="daily_review_skip_button">Bỏ qua phần ghi chép</string>
+    <string name="daily_review_saved_toast">Đã lưu đánh giá cuối ngày</string>
+
+    <!-- Insights & Analytics -->
+    <string name="insights_title">Phân tích</string>
+    <string name="insights_range_day">Ngày</string>
+    <string name="insights_range_week">Tuần</string>
+    <string name="insights_range_month">Tháng</string>
+    <string name="insights_open_weekly_review">Đánh giá tuần</string>
+    <string name="insights_insufficient_data">Chưa đủ dữ liệu trong giai đoạn này. Hãy hoàn thành và đánh giá một vài phiên tập trung để thấy bức tranh thực tế.</string>
+    <string name="insights_not_enough_short">Chưa đủ dữ liệu</string>
+
+    <string name="metric_outcome_completion">Tỷ lệ đạt kết quả</string>
+    <string name="metric_high_value_ratio">Tỷ lệ việc giá trị cao</string>
+    <string name="metric_rev_per_hour">Thu nhập / giờ làm việc</string>
+    <string name="metric_actual_vs_planned">Thực tế / Cam kết</string>
+    <string name="metric_task_switches">Số lần chuyển việc</string>
+    <string name="metric_eliminated">Việc đã loại bỏ</string>
+    <string name="metric_cash_flow_share">Tỷ lệ Dòng tiền</string>
+    <string name="metric_asset_share">Tỷ lệ Xây tài sản</string>
+    <string name="metric_exploration_share">Tỷ lệ Khám phá</string>
+
+    <string name="insights_section_time_by_category">Thời gian theo nhóm công việc</string>
+    <string name="insights_section_time_budget">Ngân sách thời gian làm việc</string>
+    <string name="insights_time_budget_personal_note">Thời gian Cá nhân &amp; Phục hồi (%1$s) được tách riêng, không tính vào ngân sách công việc hay thời gian lãng phí.</string>
+    <string name="insights_budget_cash_flow">Dòng tiền (%1$d%%)</string>
+    <string name="insights_budget_growth_asset">Tăng trưởng &amp; Tài sản (%1$d%%)</string>
+    <string name="insights_budget_exploration">Khám phá &amp; Cơ hội (%1$d%%)</string>
+    <string name="insights_budget_used_remaining">Đã dùng %1$s • Còn %2$s</string>
+    <string name="insights_section_income">Thu nhập trong kỳ</string>
+    <string name="insights_income_confirmed">Đã xác nhận (Đã nhận + Chờ thanh toán)</string>
+    <string name="insights_income_received">Đã nhận</string>
+    <string name="insights_income_pending">Chờ thanh toán</string>
+    <string name="insights_income_projected">Dự kiến (chưa tính vào thu nhập thực)</string>
+    <string name="insights_section_projects">Theo dự án</string>
+
+    <!-- Weekly Review -->
+    <string name="weekly_review_title">Đánh giá hằng tuần</string>
+    <string name="weekly_top_value_project">Dự án tạo nhiều giá trị nhất</string>
+    <string name="weekly_most_time_project">Dự án tốn nhiều thời gian nhất</string>
+    <string name="weekly_exploration_vs_execution">Tỷ lệ Khám phá / Thực thi</string>
+    <string name="weekly_goals_progress">Mục tiêu ngày đã đạt</string>
+    <string name="weekly_unmet_tasks">Công việc thường chưa đạt kết quả</string>
+    <string name="weekly_extended_tasks">Công việc thường bị gia hạn</string>
+    <string name="weekly_suggestions_title">Gợi ý từ dữ liệu tuần này</string>
+    <string name="weekly_next_focus_label">Một trọng tâm cho tuần tới</string>
+    <string name="weekly_next_focus_hint">Chọn 1 ưu tiên rõ ràng nhất cho tuần sau…</string>
+    <string name="weekly_notes_label">Ghi chú rút kinh nghiệm</string>
+    <string name="weekly_saved_toast">Đã lưu đánh giá tuần</string>
+
+    <string name="weekly_insight_insufficient">Chưa đủ phiên hoàn thành trong tuần này để đưa ra nhận xét dựa trên dữ liệu.</string>
+    <string name="weekly_insight_reduce_low">Thời gian cho các việc giá trị chưa rõ chiếm tỷ lệ cao — cân nhắc cắt giảm hoặc lọc kỹ hơn ở Focus Gate.</string>
+    <string name="weekly_insight_increase_high">Nhóm việc giá trị cao đang cho tỷ lệ hoàn thành tốt — bạn có thể dồn thêm thời gian vào nhóm này.</string>
+    <string name="weekly_insight_review_project">Có dự án tiêu tốn hơn 1 giờ nhưng chưa tạo kết quả đạt chuẩn hoặc thu nhập xác nhận — cân nhắc xem lại phạm vi hoặc tạm dừng.</string>
+    <string name="weekly_insight_limit_explore">Thời gian khám phá và nghiên cứu vượt 20% tổng giờ làm — cân nhắc đặt giới hạn rõ trước khi tìm hiểu thêm.</string>
+    <string name="weekly_insight_extensions">Số lần gia hạn phiên khá cao — thử chia nhỏ đầu ra hoặc ước lượng khung thời gian thực tế hơn.</string>
+    <string name="weekly_insight_balanced">Nhịp thực thi tuần này khá cân bằng giữa mục tiêu và thời gian cam kết.</string>
+
+    <!-- Projects Management -->
+    <string name="projects_title">Quản lý dự án</string>
+    <string name="projects_add">Thêm dự án</string>
+    <string name="projects_edit">Chỉnh sửa dự án</string>
+    <string name="projects_empty">Chưa có dự án nào. Thêm dự án đầu tiên của bạn.</string>
+    <string name="projects_too_many_active_warning">Bạn đang mở %1$d dự án hoạt động song song. Cân nhắc tạm dừng bớt để giữ sự tập trung.</string>
+    <string name="projects_strategic_badge">Trọng tâm chiến lược</string>
+    <string name="projects_set_strategic">Đặt làm trọng tâm</string>
+    <string name="projects_name_label">Tên dự án</string>
+    <string name="projects_goal_label">Mục tiêu chính</string>
+    <string name="projects_role_label">Vai trò (VD: Cash Flow, Growth, Experiment)</string>
+    <string name="projects_status_label">Trạng thái</string>
+    <string name="projects_priority_label">Mức ưu tiên (1 cao nhất – 5 thấp nhất)</string>
+    <string name="projects_daily_limit_label">Giới hạn mỗi ngày (phút, tùy chọn)</string>
+    <string name="projects_weekly_limit_label">Giới hạn mỗi tuần (phút, tùy chọn)</string>
+    <string name="projects_color_label">Màu nhận diện</string>
+    <string name="projects_stats_format">Đã đầu tư %1$s</string>
+    <string name="projects_delete_confirm">Xóa dự án này? Các công việc cũ vẫn được giữ trong nhật ký.</string>
+
+    <string name="project_status_active">Đang hoạt động</string>
+    <string name="project_status_maintenance">Duy trì</string>
+    <string name="project_status_experiment">Thử nghiệm</string>
+    <string name="project_status_paused">Tạm dừng</string>
+    <string name="project_status_archived">Lưu trữ</string>
+
+    <!-- Idea Inbox -->
+    <string name="ideas_title">Hộp lưu trữ ý tưởng</string>
+    <string name="ideas_calm_message">Bạn không cần thực hiện mọi cơ hội ngay hôm nay.</string>
+    <string name="ideas_add">Lưu ý tưởng mới</string>
+    <string name="ideas_edit">Sửa ý tưởng</string>
+    <string name="ideas_empty">Hộp ý tưởng đang trống. Ghi nhanh cơ hội mới vào đây để không gián đoạn việc hiện tại.</string>
+    <string name="ideas_title_label">Tên ý tưởng / công cụ / cơ hội</string>
+    <string name="ideas_desc_label">Mô tả ngắn</string>
+    <string name="ideas_url_label">Liên kết URL (tùy chọn)</string>
+    <string name="ideas_reason_label">Lý do quan tâm</string>
+    <string name="ideas_review_days_label">Xem lại sau bao nhiêu ngày</string>
+    <string name="ideas_saved_on">Lưu ngày %1$s</string>
+    <string name="ideas_review_on">Xem lại: %1$s</string>
+    <string name="ideas_evaluate_now">Đưa vào Focus Gate</string>
+    <string name="ideas_archive">Lưu trữ</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_section_workspace">Không gian làm việc</string>
+    <string name="settings_manage_projects">Quản lý dự án</string>
+    <string name="settings_manage_ideas">Hộp lưu trữ ý tưởng</string>
+    <string name="settings_section_appearance">Giao diện &amp; Ngôn ngữ</string>
+    <string name="settings_theme_label">Giao diện</string>
+    <string name="theme_liquid_glass">Liquid Glass</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="settings_theme_liquid_glass_hint">Phong cách kính lỏng sáng sủa, trong suốt và giàu sắc màu.</string>
+    <string name="settings_language_label">Ngôn ngữ</string>
+    <string name="language_vi">Tiếng Việt</string>
+    <string name="language_en">English</string>
+
+    <string name="settings_section_reminders">Nhắc nhở thông minh</string>
+    <string name="settings_notif_permission_missing">Quyền thông báo đang tắt. Ứng dụng vẫn đếm giờ chính xác nhưng không gửi nhắc nhở khi ở nền.</string>
+    <string name="settings_grant_notif">Bật quyền thông báo</string>
+    <string name="settings_mid_session_title">Nhắc nhở giữa phiên</string>
+    <string name="settings_mid_session_desc">Gửi một câu hỏi kiểm tra nhẹ ở giữa phiên tập trung.</string>
+    <string name="settings_periodic_title">Nhắc nhở định kỳ khi rảnh</string>
+    <string name="settings_periodic_desc">Hỏi nhẹ theo chu kỳ khi không có phiên tập trung nào đang chạy.</string>
+    <string name="settings_periodic_interval">Chu kỳ nhắc (phút)</string>
+    <string name="settings_quiet_hours_title">Giờ yên lặng</string>
+    <string name="settings_quiet_hours_desc">Không gửi nhắc nhở định kỳ hoặc giữa phiên trong khung giờ nghỉ ngơi (%1$s – %2$s).</string>
+    <string name="settings_quiet_start">Bắt đầu yên lặng (giờ 0–23)</string>
+    <string name="settings_quiet_end">Kết thúc yên lặng (giờ 0–23)</string>
+    <string name="settings_default_extension">Thời gian gia hạn mặc định (phút)</string>
+    <string name="settings_sound_profile_label">Nhạc chuông nhắc tập trung</string>
+    <string name="sound_profile_chime">Chuông Focus Gate</string>
+    <string name="sound_profile_bell">Chuông nhắc mạnh</string>
+    <string name="sound_profile_system">Nhạc chuông điện thoại</string>
+    <string name="sound_profile_silent">Im lặng</string>
+    <string name="settings_pick_ringtone">Chọn nhạc chuông từ máy</string>
+    <string name="settings_current_ringtone">Đang chọn: %1$s</string>
+    <string name="settings_default_system_ringtone">Nhạc chuông mặc định của máy</string>
+    <string name="settings_preview_ringtone">Nghe thử chuông nhắc</string>
+    <string name="settings_preview_warning">Nghe thử âm cảnh báo</string>
+    <string name="settings_sound_effects_title">Âm thanh phản hồi trong Focus Gate</string>
+    <string name="settings_sound_effects_desc">Phát âm cảnh báo khi chọn Không / Chưa rõ và chuông khi bắt đầu phiên.</string>
+    <string name="settings_haptic_title">Rung phản hồi &amp; cảnh báo</string>
+    <string name="settings_haptic_desc">Rung nhấn mạnh khi phát hiện dấu hiệu sao nhãng hoặc hết giờ tập trung.</string>
+
+    <string name="settings_section_weights">Trọng số Decision Engine</string>
+    <string name="settings_weights_desc">Điều chỉnh trọng số đánh giá theo ưu tiên hiện tại của bạn (tổng: %1$d).</string>
+    <string name="weight_cash_flow">Tạo dòng tiền</string>
+    <string name="weight_strategic">Mục tiêu chiến lược</string>
+    <string name="weight_bottleneck">Giải quyết điểm nghẽn</string>
+    <string name="weight_asset">Xây dựng tài sản</string>
+    <string name="weight_necessity">Tính cần thiết ngay</string>
+
+    <string name="settings_section_budget">Ngân sách thời gian</string>
+    <string name="settings_budget_desc">Phân bổ mục tiêu giữa các nhóm công việc (tổng: %1$d%%). Thời gian cá nhân và nghỉ ngơi không tính vào đây.</string>
+    <string name="budget_daily_target_minutes">Mục tiêu giờ làm mỗi ngày (phút)</string>
+
+    <string name="settings_section_data">Dữ liệu &amp; Quyền riêng tư</string>
+    <string name="settings_privacy_note">Toàn bộ dữ liệu được lưu cục bộ trên thiết bị, hoạt động hoàn toàn offline và không gửi ra ngoài.</string>
+    <string name="settings_export_json">Xuất bản sao lưu JSON</string>
+    <string name="settings_import_json">Khôi phục từ JSON</string>
+    <string name="settings_export_csv">Xuất nhật ký CSV</string>
+    <string name="settings_clear_data">Xóa toàn bộ dữ liệu</string>
+    <string name="settings_clear_confirm_title">Xóa toàn bộ dữ liệu cục bộ?</string>
+    <string name="settings_clear_confirm_body">Thao tác này sẽ xóa toàn bộ dự án, công việc, phiên tập trung, thu nhập, kế hoạch và ý tưởng trên thiết bị. Hãy xuất bản sao lưu JSON trước nếu cần giữ lại.</string>
+    <string name="settings_clear_confirm_prompt">Nhập XOA để xác nhận:</string>
+    <string name="settings_clear_confirm_keyword">XOA</string>
+    <string name="settings_backup_success">Đã xuất dữ liệu thành công.</string>
+    <string name="settings_import_success">Đã khôi phục %1$d dự án, %2$d công việc, %3$d phiên tập trung.</string>
+    <string name="settings_backup_error">Không thể xử lý tệp dữ liệu: %1$s</string>
+    <string name="settings_cleared_success">Đã xóa toàn bộ dữ liệu cục bộ.</string>
+    <string name="settings_section_about">Phiên bản ứng dụng</string>
+    <string name="settings_version_name_label">Phiên bản</string>
+    <string name="settings_version_code_label">Mã bản dựng (Build)</string>
+    <string name="settings_build_type_label">Loại bản dựng</string>
+    <string name="settings_package_label">Mã gói ứng dụng</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_ongoing_name">Phiên tập trung đang chạy</string>
+    <string name="notif_channel_ongoing_desc">Hiển thị trạng thái phiên làm việc hiện tại</string>
+    <string name="notif_channel_alerts_name">Nhắc nhở phiên tập trung</string>
+    <string name="notif_channel_alerts_desc">Thông báo giữa phiên và khi kết thúc thời gian cam kết</string>
+    <string name="notif_channel_periodic_name">Kiểm tra tập trung định kỳ</string>
+    <string name="notif_channel_periodic_desc">Nhắc nhẹ định kỳ giúp tránh trôi theo việc ít giá trị</string>
+    <string name="notif_ongoing_subtitle">Dự kiến kết thúc lúc %1$s</string>
+    <string name="notif_ongoing_subtitle_with_outcome">Đến %1$s • %2$s</string>
+    <string name="notif_mid_title_prefix">DỪNG 3 GIÂY KIỂM TRA • %1$s</string>
+    <string name="notif_mid_prompt_1">Bạn vẫn đang làm đúng việc đã cam kết hay vừa bị cuốn sang việc khác?</string>
+    <string name="notif_mid_prompt_2">Việc trên màn hình lúc này có đang tiến thẳng tới kết quả bạn chốt không?</string>
+    <string name="notif_mid_prompt_3">Bạn đang tạo KẾT QUẢ THẬT hay chỉ đang bận rộn giả?</string>
+    <string name="notif_mid_prompt_4">Có gì đang kéo bạn lệch khỏi việc quan trọng nhất không? Quay lại ngay!</string>
+    <string name="notif_session_ended_title">HẾT GIỜ CAM KẾT • %1$s</string>
+    <string name="notif_session_ended_body">Hết thời gian cam kết! Kết quả thực tế bạn vừa tạo ra là gì?</string>
+    <string name="notif_periodic_title">BẠN ĐANG LÀM GÌ NGAY LÚC NÀY?</string>
+    <string name="notif_periodic_body">Dừng 5 giây: Việc trước mắt có tạo tiền, xây tài sản hay gỡ điểm nghẽn không?</string>
+    <string name="notif_exercise_title">ĐẾN GIỜ TẬP THỂ DỤC!</string>
+    <string name="notif_exercise_body">Tuần này bạn đã tập %1$d/%2$d bữa. Đứng dậy vận động 15–30 phút để giữ sức khỏe và sự tỉnh táo nhé!</string>
+    <string name="notif_exercise_action_done">Đã tập xong ✓</string>
+
+    <!-- Exercise Tab -->
+    <string name="exercise_title">Thể dục</string>
+    <string name="exercise_total_badge">Tổng %1$d bữa</string>
+    <string name="exercise_today_prompt_title">Hôm nay bạn đã tập chưa?</string>
+    <string name="exercise_today_prompt_subtitle">Chỉ cần 15–30 phút vận động là đủ tính 1 bữa — giữ nhịp đều quan trọng hơn tập nặng.</string>
+    <string name="exercise_today_done_title">Tuyệt vời! Đã tập hôm nay</string>
+    <string name="exercise_today_done_subtitle">Tuần này bạn đã hoàn thành %1$d/%2$d bữa tập.</string>
+    <string name="exercise_checkin_cta">Tôi đã tập hôm nay!</string>
+    <string name="exercise_undo_today">Hoàn tác hôm nay</string>
+    <string name="exercise_weekly_section_title">Lịch tuần</string>
+    <string name="exercise_this_week">Tuần này • %1$s</string>
+    <string name="exercise_last_week">Tuần trước • %1$s</string>
+    <string name="exercise_prev_week">Tuần trước</string>
+    <string name="exercise_next_week">Tuần sau</string>
+    <string name="exercise_sessions_of_target">/ %1$d bữa</string>
+    <string name="exercise_goal_reached">Đạt mục tiêu tuần!</string>
+    <string name="exercise_sessions_left">Còn %1$d bữa nữa</string>
+    <string name="exercise_calendar_tap_hint">Chạm vào từng ngày trong tuần để đánh dấu hoặc bỏ đánh dấu.</string>
+    <string name="exercise_weekly_target_label">Mục tiêu số bữa mỗi tuần</string>
+    <string name="exercise_target_chip">%1$d bữa</string>
+    <string name="exercise_reminder_section_title">Nhắc nhở thể dục</string>
+    <string name="exercise_reminder_toggle_title">Bật nhắc tập hằng ngày</string>
+    <string name="exercise_reminder_toggle_desc">Tự động bỏ qua không làm phiền nếu hôm đó bạn đã đánh dấu tập rồi.</string>
+    <string name="exercise_reminder_time_label">Giờ nhắc mỗi ngày</string>
+    <string name="exercise_pick_time">Đổi giờ</string>
+    <string name="exercise_reminder_days_label">Các ngày nhắc trong tuần</string>
+    <string name="exercise_next_day_today">hôm nay</string>
+    <string name="exercise_next_day_tomorrow">ngày mai</string>
+    <string name="exercise_next_reminder">Lần nhắc tiếp theo: %1$s %2$s</string>
+    <string name="exercise_next_reminder_after_done">Hôm nay đã tập ✓ • Nhắc lại lúc %1$s %2$s</string>
+    <string name="weekday_short_mon">T2</string>
+    <string name="weekday_short_tue">T3</string>
+    <string name="weekday_short_wed">T4</string>
+    <string name="weekday_short_thu">T5</string>
+    <string name="weekday_short_fri">T6</string>
+    <string name="weekday_short_sat">T7</string>
+    <string name="weekday_short_sun">CN</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Focus Gate</string>
+    <string name="widget_description">Xem mục tiêu hôm nay, phiên đang chạy và bắt đầu Focus Gate nhanh.</string>
+    <string name="widget_today_focus_label">TRỌNG TÂM HÔM NAY</string>
+    <string name="widget_no_goal_yet">Chưa đặt mục tiêu trọng tâm</string>
+    <string name="widget_minutes_left">Còn %1$dp</string>
+    <string name="widget_time_up">Hết giờ</string>
+    <string name="widget_btn_start_task">+ Việc mới</string>
+    <string name="widget_btn_quick_idea">Ý tưởng</string>
+</resources>

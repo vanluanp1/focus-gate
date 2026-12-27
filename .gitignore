@@ -1,0 +1,38 @@
+# Gradle & Build outputs
+.gradle/
+.kotlin/
+/build/
+/app/build/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE & Editor files
+*.iml
+/.idea/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration & secrets
+local.properties
+*.jks
+*.keystore
+*.p12
+google-services.json
+.env
+.env.*
+
+# Crash logs
+hs_err_pid*.log
+replay_pid*.log
+
+# Local backups & scratch notes (excluded from public repo)
+/backups/
+focus-gate-v1.7.0-backup/
+*.tar.gz
+*.zip
+New Text Document.txt
+AI_HANDOFF.md
