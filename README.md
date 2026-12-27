@@ -6,6 +6,7 @@
 
 An offline-first, native Android decision filter and deep-work execution system built for founders, indie builders, and high-agency knowledge workers.
 
+[![Android CI](https://github.com/vanluanp1/focus-gate/actions/workflows/android-ci.yml/badge.svg)](https://github.com/vanluanp1/focus-gate/actions/workflows/android-ci.yml)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Min SDK](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
@@ -144,6 +145,7 @@ flowchart TB
 focus-gate/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/             # Bug report & feature request templates
+│   ├── workflows/android-ci.yml    # Automated CI: unit tests + debug APK build
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── app/
 │   ├── build.gradle.kts            # App config, dependencies, Room KSP schema export
@@ -231,7 +233,7 @@ All business-critical calculations are covered by fast, deterministic JVM unit t
 | `QuietHoursLogicTest` | Overnight & daytime quiet-hours evaluation for non-intrusive reminders | 3 |
 | `TimeBudgetCalculatorTest` | Work bucket utilization, exploration daily cap detection | 2 |
 
-Run the full suite locally with `./gradlew testDebugUnitTest --no-daemon` (or `.\gradlew.bat testDebugUnitTest --no-daemon` on Windows).
+Every push and pull request runs `./gradlew testDebugUnitTest assembleDebug --no-daemon` automatically via [GitHub Actions](.github/workflows/android-ci.yml). You can also run the suite locally with `./gradlew testDebugUnitTest --no-daemon` (or `.\gradlew.bat testDebugUnitTest --no-daemon` on Windows).
 
 ---
 

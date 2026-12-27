@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Prepared clean open-source distribution: removed bundled personal demo seed projects so fresh installations start with a clean workspace.
 - Generalized sample task placeholders and unit test fixtures for public release.
-- Added comprehensive public repository documentation, contribution guidelines, security policy, and GitHub issue/PR templates.
+- Added automated GitHub Actions Android CI workflow, comprehensive public repository documentation, contribution guidelines, security policy, and GitHub issue/PR templates.
 
 ## [1.7.0] - 2026-12-18
 
